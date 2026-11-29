@@ -1,0 +1,1140 @@
+{
+ "suite": "save",
+ "spec": "SPEC.md section 12",
+ "cases": [
+  {
+   "name": "a full save round-trips",
+   "op": "save.read",
+   "doc": {
+    "format": "pet-core",
+    "version": 1,
+    "treats": 12,
+    "lastDay": 4,
+    "pets": [
+     {
+      "id": "p1a2b3c",
+      "owner": "alice",
+      "name": "Biscuit",
+      "kind": "dog.mutt.tan",
+      "mode": "stay",
+      "happiness": 81.5,
+      "home": "barn",
+      "stay": [
+       1.5,
+       0,
+       -2.25
+      ],
+      "fedDay": 4,
+      "treatsDay": 4,
+      "treatsToday": 2,
+      "petDay": 3,
+      "petsToday": 5,
+      "adoptedDay": 1,
+      "locked": true,
+      "trusted": [
+       "bob"
+      ],
+      "extra": {
+       "look": "dog.mutt.tan",
+       "rescued": "true"
+      }
+     }
+    ]
+   },
+   "expect": {
+    "state": {
+     "format": "pet-core",
+     "version": 1,
+     "treats": 12,
+     "lastDay": 4,
+     "pets": [
+      {
+       "id": "p1a2b3c",
+       "owner": "alice",
+       "name": "Biscuit",
+       "kind": "dog.mutt.tan",
+       "mode": "stay",
+       "happiness": 81.5,
+       "home": "barn",
+       "stay": [
+        1.5,
+        0,
+        -2.25
+       ],
+       "fedDay": 4,
+       "treatsDay": 4,
+       "treatsToday": 2,
+       "petDay": 3,
+       "petsToday": 5,
+       "adoptedDay": 1,
+       "locked": true,
+       "trusted": [
+        "bob"
+       ],
+       "extra": {
+        "look": "dog.mutt.tan",
+        "rescued": "true"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "version alone is an empty save",
+   "op": "save.read",
+   "doc": {
+    "version": 1
+   },
+   "expect": {
+    "state": {
+     "format": "pet-core",
+     "version": 1,
+     "treats": 0,
+     "lastDay": -1,
+     "pets": []
+    }
+   }
+  },
+  {
+   "name": "format may be missing",
+   "op": "save.read",
+   "doc": {
+    "version": 1,
+    "treats": 3
+   },
+   "expect": {
+    "state": {
+     "format": "pet-core",
+     "version": 1,
+     "treats": 3,
+     "lastDay": -1,
+     "pets": []
+    }
+   }
+  },
+  {
+   "name": "not JSON",
+   "op": "save.read",
+   "expect": {
+    "error": "not_json"
+   },
+   "text": "{oops"
+  },
+  {
+   "name": "not an object",
+   "op": "save.read",
+   "expect": {
+    "error": "not_object"
+   },
+   "text": "[1, 2]"
+  },
+  {
+   "name": "another program's file",
+   "op": "save.read",
+   "expect": {
+    "error": "wrong_format"
+   },
+   "doc": {
+    "format": "other",
+    "version": 1
+   }
+  },
+  {
+   "name": "no version",
+   "op": "save.read",
+   "expect": {
+    "error": "no_version"
+   },
+   "doc": {
+    "pets": []
+   }
+  },
+  {
+   "name": "version zero",
+   "op": "save.read",
+   "expect": {
+    "error": "no_version"
+   },
+   "doc": {
+    "version": 0
+   }
+  },
+  {
+   "name": "version as text",
+   "op": "save.read",
+   "expect": {
+    "error": "no_version"
+   },
+   "doc": {
+    "version": "1"
+   }
+  },
+  {
+   "name": "a newer version",
+   "op": "save.read",
+   "expect": {
+    "error": "too_new"
+   },
+   "doc": {
+    "version": 2,
+    "pets": []
+   }
+  },
+  {
+   "name": "treats are clamped high",
+   "op": "save.read",
+   "doc": {
+    "version": 1,
+    "treats": 5000
+   },
+   "expect": {
+    "state": {
+     "format": "pet-core",
+     "version": 1,
+     "treats": 999,
+     "lastDay": -1,
+     "pets": []
+    }
+   }
+  },
+  {
+   "name": "treats below -1 become unlimited (-1)",
+   "op": "save.read",
+   "doc": {
+    "version": 1,
+    "treats": -7
+   },
+   "expect": {
+    "state": {
+     "format": "pet-core",
+     "version": 1,
+     "treats": -1,
+     "lastDay": -1,
+     "pets": []
+    }
+   }
+  },
+  {
+   "name": "lastDay below -1 is -1",
+   "op": "save.read",
+   "doc": {
+    "version": 1,
+    "lastDay": -9
+   },
+   "expect": {
+    "state": {
+     "format": "pet-core",
+     "version": 1,
+     "treats": 0,
+     "lastDay": -1,
+     "pets": []
+    }
+   }
+  },
+  {
+   "name": "whole numbers round half to even",
+   "op": "save.read",
+   "doc": {
+    "version": 1,
+    "treats": 2.5,
+    "lastDay": 3.5
+   },
+   "expect": {
+    "state": {
+     "format": "pet-core",
+     "version": 1,
+     "treats": 2,
+     "lastDay": 4,
+     "pets": []
+    }
+   }
+  },
+  {
+   "name": "pet values are clamped",
+   "op": "save.read",
+   "doc": {
+    "version": 1,
+    "pets": [
+     {
+      "id": "a",
+      "name": "A",
+      "happiness": 140,
+      "treatsToday": 9,
+      "petsToday": -2,
+      "fedDay": -5,
+      "adoptedDay": -1
+     },
+     {
+      "id": "b",
+      "name": "B",
+      "happiness": -3
+     },
+     {
+      "id": "c",
+      "name": "C"
+     }
+    ]
+   },
+   "expect": {
+    "state": {
+     "format": "pet-core",
+     "version": 1,
+     "treats": 0,
+     "lastDay": -1,
+     "pets": [
+      {
+       "id": "a",
+       "owner": "",
+       "name": "A",
+       "kind": "",
+       "mode": "follow",
+       "happiness": 100,
+       "home": "",
+       "stay": null,
+       "fedDay": -1,
+       "treatsDay": -1,
+       "treatsToday": 3,
+       "petDay": -1,
+       "petsToday": 0,
+       "adoptedDay": 0,
+       "locked": false,
+       "trusted": [],
+       "extra": {}
+      },
+      {
+       "id": "b",
+       "owner": "",
+       "name": "B",
+       "kind": "",
+       "mode": "follow",
+       "happiness": 0,
+       "home": "",
+       "stay": null,
+       "fedDay": -1,
+       "treatsDay": -1,
+       "treatsToday": 0,
+       "petDay": -1,
+       "petsToday": 0,
+       "adoptedDay": 0,
+       "locked": false,
+       "trusted": [],
+       "extra": {}
+      },
+      {
+       "id": "c",
+       "owner": "",
+       "name": "C",
+       "kind": "",
+       "mode": "follow",
+       "happiness": 70,
+       "home": "",
+       "stay": null,
+       "fedDay": -1,
+       "treatsDay": -1,
+       "treatsToday": 0,
+       "petDay": -1,
+       "petsToday": 0,
+       "adoptedDay": 0,
+       "locked": false,
+       "trusted": [],
+       "extra": {}
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "bad pets are skipped, the first of a duplicate id kept",
+   "op": "save.read",
+   "doc": {
+    "version": 1,
+    "pets": [
+     {
+      "name": "No id"
+     },
+     {
+      "id": "a"
+     },
+     {
+      "id": "b",
+      "name": "!!!"
+     },
+     7,
+     "pet",
+     null,
+     {
+      "id": "c",
+      "name": "First"
+     },
+     {
+      "id": "c",
+      "name": "Second"
+     }
+    ]
+   },
+   "expect": {
+    "state": {
+     "format": "pet-core",
+     "version": 1,
+     "treats": 0,
+     "lastDay": -1,
+     "pets": [
+      {
+       "id": "c",
+       "owner": "",
+       "name": "First",
+       "kind": "",
+       "mode": "follow",
+       "happiness": 70,
+       "home": "",
+       "stay": null,
+       "fedDay": -1,
+       "treatsDay": -1,
+       "treatsToday": 0,
+       "petDay": -1,
+       "petsToday": 0,
+       "adoptedDay": 0,
+       "locked": false,
+       "trusted": [],
+       "extra": {}
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "text fields are cleaned",
+   "op": "save.read",
+   "doc": {
+    "version": 1,
+    "pets": [
+     {
+      "id": "p1/../x",
+      "owner": "al ice",
+      "name": "  Rex!! ",
+      "kind": "dog mutt",
+      "home": "barn 1"
+     }
+    ]
+   },
+   "expect": {
+    "state": {
+     "format": "pet-core",
+     "version": 1,
+     "treats": 0,
+     "lastDay": -1,
+     "pets": [
+      {
+       "id": "p1x",
+       "owner": "alice",
+       "name": "Rex",
+       "kind": "dogmutt",
+       "mode": "follow",
+       "happiness": 70,
+       "home": "barn1",
+       "stay": null,
+       "fedDay": -1,
+       "treatsDay": -1,
+       "treatsToday": 0,
+       "petDay": -1,
+       "petsToday": 0,
+       "adoptedDay": 0,
+       "locked": false,
+       "trusted": [],
+       "extra": {}
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "modes are read leniently",
+   "op": "save.read",
+   "doc": {
+    "version": 1,
+    "pets": [
+     {
+      "id": "a",
+      "name": "A",
+      "mode": "Following"
+     },
+     {
+      "id": "b",
+      "name": "B",
+      "mode": "weird"
+     },
+     {
+      "id": "c",
+      "name": "C"
+     },
+     {
+      "id": "d",
+      "name": "D",
+      "mode": "wandering"
+     }
+    ]
+   },
+   "expect": {
+    "state": {
+     "format": "pet-core",
+     "version": 1,
+     "treats": 0,
+     "lastDay": -1,
+     "pets": [
+      {
+       "id": "a",
+       "owner": "",
+       "name": "A",
+       "kind": "",
+       "mode": "follow",
+       "happiness": 70,
+       "home": "",
+       "stay": null,
+       "fedDay": -1,
+       "treatsDay": -1,
+       "treatsToday": 0,
+       "petDay": -1,
+       "petsToday": 0,
+       "adoptedDay": 0,
+       "locked": false,
+       "trusted": [],
+       "extra": {}
+      },
+      {
+       "id": "b",
+       "owner": "",
+       "name": "B",
+       "kind": "",
+       "mode": "follow",
+       "happiness": 70,
+       "home": "",
+       "stay": null,
+       "fedDay": -1,
+       "treatsDay": -1,
+       "treatsToday": 0,
+       "petDay": -1,
+       "petsToday": 0,
+       "adoptedDay": 0,
+       "locked": false,
+       "trusted": [],
+       "extra": {}
+      },
+      {
+       "id": "c",
+       "owner": "",
+       "name": "C",
+       "kind": "",
+       "mode": "follow",
+       "happiness": 70,
+       "home": "",
+       "stay": null,
+       "fedDay": -1,
+       "treatsDay": -1,
+       "treatsToday": 0,
+       "petDay": -1,
+       "petsToday": 0,
+       "adoptedDay": 0,
+       "locked": false,
+       "trusted": [],
+       "extra": {}
+      },
+      {
+       "id": "d",
+       "owner": "",
+       "name": "D",
+       "kind": "",
+       "mode": "wander",
+       "happiness": 70,
+       "home": "",
+       "stay": null,
+       "fedDay": -1,
+       "treatsDay": -1,
+       "treatsToday": 0,
+       "petDay": -1,
+       "petsToday": 0,
+       "adoptedDay": 0,
+       "locked": false,
+       "trusted": [],
+       "extra": {}
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "the mode fallback is an option",
+   "op": "save.read",
+   "doc": {
+    "version": 1,
+    "pets": [
+     {
+      "id": "b",
+      "name": "B",
+      "mode": "weird"
+     }
+    ]
+   },
+   "expect": {
+    "state": {
+     "format": "pet-core",
+     "version": 1,
+     "treats": 0,
+     "lastDay": -1,
+     "pets": [
+      {
+       "id": "b",
+       "owner": "",
+       "name": "B",
+       "kind": "",
+       "mode": "wander",
+       "happiness": 70,
+       "home": "",
+       "stay": null,
+       "fedDay": -1,
+       "treatsDay": -1,
+       "treatsToday": 0,
+       "petDay": -1,
+       "petsToday": 0,
+       "adoptedDay": 0,
+       "locked": false,
+       "trusted": [],
+       "extra": {}
+      }
+     ]
+    }
+   },
+   "options": {
+    "modeFallback": "wander"
+   }
+  },
+  {
+   "name": "stay spots must be three finite numbers",
+   "op": "save.read",
+   "doc": {
+    "version": 1,
+    "pets": [
+     {
+      "id": "a",
+      "name": "A",
+      "stay": [
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "id": "b",
+      "name": "B",
+      "stay": [
+       1,
+       2
+      ]
+     },
+     {
+      "id": "c",
+      "name": "C",
+      "stay": [
+       1,
+       "x",
+       3
+      ]
+     },
+     {
+      "id": "d",
+      "name": "D",
+      "stay": [
+       1000000.0,
+       0,
+       0
+      ]
+     },
+     {
+      "id": "e",
+      "name": "E",
+      "stay": "here"
+     }
+    ]
+   },
+   "expect": {
+    "state": {
+     "format": "pet-core",
+     "version": 1,
+     "treats": 0,
+     "lastDay": -1,
+     "pets": [
+      {
+       "id": "a",
+       "owner": "",
+       "name": "A",
+       "kind": "",
+       "mode": "follow",
+       "happiness": 70,
+       "home": "",
+       "stay": [
+        1,
+        2,
+        3
+       ],
+       "fedDay": -1,
+       "treatsDay": -1,
+       "treatsToday": 0,
+       "petDay": -1,
+       "petsToday": 0,
+       "adoptedDay": 0,
+       "locked": false,
+       "trusted": [],
+       "extra": {}
+      },
+      {
+       "id": "b",
+       "owner": "",
+       "name": "B",
+       "kind": "",
+       "mode": "follow",
+       "happiness": 70,
+       "home": "",
+       "stay": null,
+       "fedDay": -1,
+       "treatsDay": -1,
+       "treatsToday": 0,
+       "petDay": -1,
+       "petsToday": 0,
+       "adoptedDay": 0,
+       "locked": false,
+       "trusted": [],
+       "extra": {}
+      },
+      {
+       "id": "c",
+       "owner": "",
+       "name": "C",
+       "kind": "",
+       "mode": "follow",
+       "happiness": 70,
+       "home": "",
+       "stay": null,
+       "fedDay": -1,
+       "treatsDay": -1,
+       "treatsToday": 0,
+       "petDay": -1,
+       "petsToday": 0,
+       "adoptedDay": 0,
+       "locked": false,
+       "trusted": [],
+       "extra": {}
+      },
+      {
+       "id": "d",
+       "owner": "",
+       "name": "D",
+       "kind": "",
+       "mode": "follow",
+       "happiness": 70,
+       "home": "",
+       "stay": null,
+       "fedDay": -1,
+       "treatsDay": -1,
+       "treatsToday": 0,
+       "petDay": -1,
+       "petsToday": 0,
+       "adoptedDay": 0,
+       "locked": false,
+       "trusted": [],
+       "extra": {}
+      },
+      {
+       "id": "e",
+       "owner": "",
+       "name": "E",
+       "kind": "",
+       "mode": "follow",
+       "happiness": 70,
+       "home": "",
+       "stay": null,
+       "fedDay": -1,
+       "treatsDay": -1,
+       "treatsToday": 0,
+       "petDay": -1,
+       "petsToday": 0,
+       "adoptedDay": 0,
+       "locked": false,
+       "trusted": [],
+       "extra": {}
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "trusted players: cleaned, unique, never the owner",
+   "op": "save.read",
+   "doc": {
+    "version": 1,
+    "pets": [
+     {
+      "id": "a",
+      "name": "A",
+      "owner": "alice",
+      "trusted": [
+       "bob",
+       "bob",
+       "alice",
+       "",
+       5,
+       "c d"
+      ]
+     },
+     {
+      "id": "b",
+      "name": "B",
+      "trusted": "bob"
+     }
+    ]
+   },
+   "expect": {
+    "state": {
+     "format": "pet-core",
+     "version": 1,
+     "treats": 0,
+     "lastDay": -1,
+     "pets": [
+      {
+       "id": "a",
+       "owner": "alice",
+       "name": "A",
+       "kind": "",
+       "mode": "follow",
+       "happiness": 70,
+       "home": "",
+       "stay": null,
+       "fedDay": -1,
+       "treatsDay": -1,
+       "treatsToday": 0,
+       "petDay": -1,
+       "petsToday": 0,
+       "adoptedDay": 0,
+       "locked": false,
+       "trusted": [
+        "bob",
+        "cd"
+       ],
+       "extra": {}
+      },
+      {
+       "id": "b",
+       "owner": "",
+       "name": "B",
+       "kind": "",
+       "mode": "follow",
+       "happiness": 70,
+       "home": "",
+       "stay": null,
+       "fedDay": -1,
+       "treatsDay": -1,
+       "treatsToday": 0,
+       "petDay": -1,
+       "petsToday": 0,
+       "adoptedDay": 0,
+       "locked": false,
+       "trusted": [],
+       "extra": {}
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "extra keeps string values only",
+   "op": "save.read",
+   "doc": {
+    "version": 1,
+    "pets": [
+     {
+      "id": "a",
+      "name": "A",
+      "extra": {
+       "look": "dog.mutt.tan",
+       "rescued": "true",
+       "n": 5,
+       "o": {}
+      }
+     }
+    ]
+   },
+   "expect": {
+    "state": {
+     "format": "pet-core",
+     "version": 1,
+     "treats": 0,
+     "lastDay": -1,
+     "pets": [
+      {
+       "id": "a",
+       "owner": "",
+       "name": "A",
+       "kind": "",
+       "mode": "follow",
+       "happiness": 70,
+       "home": "",
+       "stay": null,
+       "fedDay": -1,
+       "treatsDay": -1,
+       "treatsToday": 0,
+       "petDay": -1,
+       "petsToday": 0,
+       "adoptedDay": 0,
+       "locked": false,
+       "trusted": [],
+       "extra": {
+        "look": "dog.mutt.tan",
+        "rescued": "true"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "max pets is an option; skipped pets do not count",
+   "op": "save.read",
+   "doc": {
+    "version": 1,
+    "pets": [
+     {
+      "id": "x"
+     },
+     {
+      "id": "a",
+      "name": "A"
+     },
+     {
+      "id": "b",
+      "name": "B"
+     },
+     {
+      "id": "c",
+      "name": "C"
+     }
+    ]
+   },
+   "expect": {
+    "state": {
+     "format": "pet-core",
+     "version": 1,
+     "treats": 0,
+     "lastDay": -1,
+     "pets": [
+      {
+       "id": "a",
+       "owner": "",
+       "name": "A",
+       "kind": "",
+       "mode": "follow",
+       "happiness": 70,
+       "home": "",
+       "stay": null,
+       "fedDay": -1,
+       "treatsDay": -1,
+       "treatsToday": 0,
+       "petDay": -1,
+       "petsToday": 0,
+       "adoptedDay": 0,
+       "locked": false,
+       "trusted": [],
+       "extra": {}
+      },
+      {
+       "id": "b",
+       "owner": "",
+       "name": "B",
+       "kind": "",
+       "mode": "follow",
+       "happiness": 70,
+       "home": "",
+       "stay": null,
+       "fedDay": -1,
+       "treatsDay": -1,
+       "treatsToday": 0,
+       "petDay": -1,
+       "petsToday": 0,
+       "adoptedDay": 0,
+       "locked": false,
+       "trusted": [],
+       "extra": {}
+      }
+     ]
+    }
+   },
+   "options": {
+    "maxPets": 2
+   }
+  },
+  {
+   "name": "unknown fields are ignored",
+   "op": "save.read",
+   "doc": {
+    "version": 1,
+    "future": {
+     "x": 1
+    },
+    "pets": [
+     {
+      "id": "a",
+      "name": "A",
+      "wings": true
+     }
+    ]
+   },
+   "expect": {
+    "state": {
+     "format": "pet-core",
+     "version": 1,
+     "treats": 0,
+     "lastDay": -1,
+     "pets": [
+      {
+       "id": "a",
+       "owner": "",
+       "name": "A",
+       "kind": "",
+       "mode": "follow",
+       "happiness": 70,
+       "home": "",
+       "stay": null,
+       "fedDay": -1,
+       "treatsDay": -1,
+       "treatsToday": 0,
+       "petDay": -1,
+       "petsToday": 0,
+       "adoptedDay": 0,
+       "locked": false,
+       "trusted": [],
+       "extra": {}
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "pets that is not a list",
+   "op": "save.read",
+   "doc": {
+    "version": 1,
+    "pets": "many"
+   },
+   "expect": {
+    "state": {
+     "format": "pet-core",
+     "version": 1,
+     "treats": 0,
+     "lastDay": -1,
+     "pets": []
+    }
+   }
+  },
+  {
+   "name": "locked must be a boolean",
+   "op": "save.read",
+   "doc": {
+    "version": 1,
+    "pets": [
+     {
+      "id": "a",
+      "name": "A",
+      "locked": "yes"
+     }
+    ]
+   },
+   "expect": {
+    "state": {
+     "format": "pet-core",
+     "version": 1,
+     "treats": 0,
+     "lastDay": -1,
+     "pets": [
+      {
+       "id": "a",
+       "owner": "",
+       "name": "A",
+       "kind": "",
+       "mode": "follow",
+       "happiness": 70,
+       "home": "",
+       "stay": null,
+       "fedDay": -1,
+       "treatsDay": -1,
+       "treatsToday": 0,
+       "petDay": -1,
+       "petsToday": 0,
+       "adoptedDay": 0,
+       "locked": false,
+       "trusted": [],
+       "extra": {}
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "long names are cut on load",
+   "op": "save.read",
+   "doc": {
+    "version": 1,
+    "pets": [
+     {
+      "id": "a",
+      "name": "Bartholomew the Great"
+     }
+    ]
+   },
+   "expect": {
+    "state": {
+     "format": "pet-core",
+     "version": 1,
+     "treats": 0,
+     "lastDay": -1,
+     "pets": [
+      {
+       "id": "a",
+       "owner": "",
+       "name": "Bartholomew the",
+       "kind": "",
+       "mode": "follow",
+       "happiness": 70,
+       "home": "",
+       "stay": null,
+       "fedDay": -1,
+       "treatsDay": -1,
+       "treatsToday": 0,
+       "petDay": -1,
+       "petsToday": 0,
+       "adoptedDay": 0,
+       "locked": false,
+       "trusted": [],
+       "extra": {}
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "unlimited treats round-trip",
+   "op": "save.read",
+   "doc": {
+    "format": "pet-core",
+    "version": 1,
+    "treats": -1
+   },
+   "expect": {
+    "state": {
+     "format": "pet-core",
+     "version": 1,
+     "treats": -1,
+     "lastDay": -1,
+     "pets": []
+    }
+   }
+  }
+ ]
+}

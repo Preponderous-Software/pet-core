@@ -1,0 +1,482 @@
+{
+ "suite": "taming",
+ "spec": "SPEC.md section 5",
+ "cases": [
+  {
+   "name": "check: all checks pass",
+   "op": "tame.check",
+   "request": {
+    "tameable": true,
+    "alreadyPet": false,
+    "enabled": true,
+    "petCount": 0,
+    "petLimit": 10,
+    "itemsHeld": 8,
+    "itemsRequired": 8
+   },
+   "expect": {
+    "result": "ok",
+    "endsSession": false
+   }
+  },
+  {
+   "name": "check: players and objects cannot be tamed",
+   "op": "tame.check",
+   "request": {
+    "tameable": false,
+    "alreadyPet": false,
+    "enabled": true,
+    "petCount": 0,
+    "petLimit": 10,
+    "itemsHeld": 8,
+    "itemsRequired": 8
+   },
+   "expect": {
+    "result": "not_tameable",
+    "endsSession": true
+   }
+  },
+  {
+   "name": "check: already a pet",
+   "op": "tame.check",
+   "request": {
+    "tameable": true,
+    "alreadyPet": true,
+    "enabled": true,
+    "petCount": 0,
+    "petLimit": 10,
+    "itemsHeld": 8,
+    "itemsRequired": 8
+   },
+   "expect": {
+    "result": "already_pet",
+    "endsSession": true
+   }
+  },
+  {
+   "name": "check: taming disabled for the kind keeps the session",
+   "op": "tame.check",
+   "request": {
+    "tameable": true,
+    "alreadyPet": false,
+    "enabled": false,
+    "petCount": 0,
+    "petLimit": 10,
+    "itemsHeld": 8,
+    "itemsRequired": 8
+   },
+   "expect": {
+    "result": "disabled",
+    "endsSession": false
+   }
+  },
+  {
+   "name": "check: at the pet limit",
+   "op": "tame.check",
+   "request": {
+    "tameable": true,
+    "alreadyPet": false,
+    "enabled": true,
+    "petCount": 10,
+    "petLimit": 10,
+    "itemsHeld": 8,
+    "itemsRequired": 8
+   },
+   "expect": {
+    "result": "at_limit",
+    "endsSession": true
+   }
+  },
+  {
+   "name": "check: over the pet limit",
+   "op": "tame.check",
+   "request": {
+    "tameable": true,
+    "alreadyPet": false,
+    "enabled": true,
+    "petCount": 12,
+    "petLimit": 10,
+    "itemsHeld": 8,
+    "itemsRequired": 8
+   },
+   "expect": {
+    "result": "at_limit",
+    "endsSession": true
+   }
+  },
+  {
+   "name": "check: one item short",
+   "op": "tame.check",
+   "request": {
+    "tameable": true,
+    "alreadyPet": false,
+    "enabled": true,
+    "petCount": 0,
+    "petLimit": 10,
+    "itemsHeld": 7,
+    "itemsRequired": 8
+   },
+   "expect": {
+    "result": "missing_items",
+    "endsSession": true
+   }
+  },
+  {
+   "name": "check: more items than needed",
+   "op": "tame.check",
+   "request": {
+    "tameable": true,
+    "alreadyPet": false,
+    "enabled": true,
+    "petCount": 0,
+    "petLimit": 10,
+    "itemsHeld": 64,
+    "itemsRequired": 8
+   },
+   "expect": {
+    "result": "ok",
+    "endsSession": false
+   }
+  },
+  {
+   "name": "check: not tameable wins over everything",
+   "op": "tame.check",
+   "request": {
+    "tameable": false,
+    "alreadyPet": true,
+    "enabled": false,
+    "petCount": 0,
+    "petLimit": 10,
+    "itemsHeld": 8,
+    "itemsRequired": 8
+   },
+   "expect": {
+    "result": "not_tameable",
+    "endsSession": true
+   }
+  },
+  {
+   "name": "check: already pet before disabled",
+   "op": "tame.check",
+   "request": {
+    "tameable": true,
+    "alreadyPet": true,
+    "enabled": false,
+    "petCount": 0,
+    "petLimit": 10,
+    "itemsHeld": 8,
+    "itemsRequired": 8
+   },
+   "expect": {
+    "result": "already_pet",
+    "endsSession": true
+   }
+  },
+  {
+   "name": "check: disabled before the limit",
+   "op": "tame.check",
+   "request": {
+    "tameable": true,
+    "alreadyPet": false,
+    "enabled": false,
+    "petCount": 10,
+    "petLimit": 10,
+    "itemsHeld": 8,
+    "itemsRequired": 8
+   },
+   "expect": {
+    "result": "disabled",
+    "endsSession": false
+   }
+  },
+  {
+   "name": "check: limit before items",
+   "op": "tame.check",
+   "request": {
+    "tameable": true,
+    "alreadyPet": false,
+    "enabled": true,
+    "petCount": 10,
+    "petLimit": 10,
+    "itemsHeld": 0,
+    "itemsRequired": 8
+   },
+   "expect": {
+    "result": "at_limit",
+    "endsSession": true
+   }
+  },
+  {
+   "name": "attempt chance 0.5 roll 0.49 cancel False",
+   "op": "tame.attempt",
+   "chance": 0.5,
+   "roll": 0.49,
+   "cancelAfterFail": false,
+   "expect": {
+    "tamed": true,
+    "itemsConsumed": true,
+    "endSession": true
+   }
+  },
+  {
+   "name": "attempt chance 0.5 roll 0.5 cancel False",
+   "op": "tame.attempt",
+   "chance": 0.5,
+   "roll": 0.5,
+   "cancelAfterFail": false,
+   "expect": {
+    "tamed": false,
+    "itemsConsumed": true,
+    "endSession": false
+   }
+  },
+  {
+   "name": "attempt chance 0.5 roll 0.7 cancel True",
+   "op": "tame.attempt",
+   "chance": 0.5,
+   "roll": 0.7,
+   "cancelAfterFail": true,
+   "expect": {
+    "tamed": false,
+    "itemsConsumed": true,
+    "endSession": true
+   }
+  },
+  {
+   "name": "attempt chance 1.0 roll 0.9999999 cancel False",
+   "op": "tame.attempt",
+   "chance": 1.0,
+   "roll": 0.9999999,
+   "cancelAfterFail": false,
+   "expect": {
+    "tamed": true,
+    "itemsConsumed": true,
+    "endSession": true
+   }
+  },
+  {
+   "name": "attempt chance 0.0 roll 0.0 cancel False",
+   "op": "tame.attempt",
+   "chance": 0.0,
+   "roll": 0.0,
+   "cancelAfterFail": false,
+   "expect": {
+    "tamed": false,
+    "itemsConsumed": true,
+    "endSession": false
+   }
+  },
+  {
+   "name": "attempt chance 0.25 roll 0.2 cancel True",
+   "op": "tame.attempt",
+   "chance": 0.25,
+   "roll": 0.2,
+   "cancelAfterFail": true,
+   "expect": {
+    "tamed": true,
+    "itemsConsumed": true,
+    "endSession": true
+   }
+  },
+  {
+   "name": "odds 0.25 vs 0.2499",
+   "op": "odds",
+   "chance": 0.25,
+   "roll": 0.2499,
+   "expect": true
+  },
+  {
+   "name": "odds 0.25 vs 0.25",
+   "op": "odds",
+   "chance": 0.25,
+   "roll": 0.25,
+   "expect": false
+  },
+  {
+   "name": "odds 1 vs 0",
+   "op": "odds",
+   "chance": 1,
+   "roll": 0,
+   "expect": true
+  },
+  {
+   "name": "odds 0 vs 0",
+   "op": "odds",
+   "chance": 0,
+   "roll": 0,
+   "expect": false
+  },
+  {
+   "name": "three spaced treats befriend",
+   "op": "bond.run",
+   "steps": [
+    {
+     "do": "feed",
+     "now": 0,
+     "expect": "ate"
+    },
+    {
+     "do": "feed",
+     "now": 3,
+     "expect": "too_soon"
+    },
+    {
+     "do": "feeds",
+     "expect": 1
+    },
+    {
+     "do": "feed",
+     "now": 6,
+     "expect": "ate"
+    },
+    {
+     "do": "trust",
+     "now": 6,
+     "expect": 0.6666666666666666
+    },
+    {
+     "do": "keepAway",
+     "now": 6,
+     "expect": 2.333333333333333
+    },
+    {
+     "do": "feed",
+     "now": 12,
+     "expect": "befriended"
+    },
+    {
+     "do": "trust",
+     "now": 12,
+     "expect": 1
+    },
+    {
+     "do": "keepAway",
+     "now": 12,
+     "expect": 1.5
+    },
+    {
+     "do": "remembers",
+     "now": 612,
+     "expect": true
+    },
+    {
+     "do": "remembers",
+     "now": 612.5,
+     "expect": false
+    }
+   ]
+  },
+  {
+   "name": "left too long it forgets",
+   "op": "bond.run",
+   "steps": [
+    {
+     "do": "feed",
+     "now": 0,
+     "expect": "ate"
+    },
+    {
+     "do": "feed",
+     "now": 601,
+     "expect": "ate"
+    },
+    {
+     "do": "feeds",
+     "expect": 1
+    },
+    {
+     "do": "remembers",
+     "now": 601,
+     "expect": true
+    },
+    {
+     "do": "trust",
+     "now": 1202,
+     "expect": 0
+    },
+    {
+     "do": "keepAway",
+     "now": 1202,
+     "expect": 4
+    }
+   ]
+  },
+  {
+   "name": "exactly the forget time still remembers",
+   "op": "bond.run",
+   "steps": [
+    {
+     "do": "feed",
+     "now": 0,
+     "expect": "ate"
+    },
+    {
+     "do": "feed",
+     "now": 600,
+     "expect": "ate"
+    },
+    {
+     "do": "feeds",
+     "expect": 2
+    }
+   ]
+  },
+  {
+   "name": "a chance per treat (one lucky treat tames)",
+   "op": "bond.run",
+   "steps": [
+    {
+     "do": "feed",
+     "now": 0,
+     "roll": 0.7,
+     "expect": "refused"
+    },
+    {
+     "do": "feeds",
+     "expect": 0
+    },
+    {
+     "do": "feed",
+     "now": 3,
+     "roll": 0.1,
+     "expect": "too_soon"
+    },
+    {
+     "do": "feed",
+     "now": 6,
+     "roll": 0.1,
+     "expect": "befriended"
+    },
+    {
+     "do": "feeds",
+     "expect": 1
+    }
+   ],
+   "rules": {
+    "chancePerFeed": 0.5,
+    "feedsNeeded": 1
+   }
+  },
+  {
+   "name": "nothing fed yet",
+   "op": "bond.run",
+   "steps": [
+    {
+     "do": "trust",
+     "now": 0,
+     "expect": 0
+    },
+    {
+     "do": "remembers",
+     "now": 0,
+     "expect": false
+    },
+    {
+     "do": "keepAway",
+     "now": 0,
+     "expect": 4
+    }
+   ]
+  }
+ ]
+}

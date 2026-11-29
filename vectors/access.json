@@ -1,0 +1,567 @@
+{
+ "suite": "access",
+ "spec": "SPEC.md section 9",
+ "cases": [
+  {
+   "name": "anyone may pat an unlocked pet",
+   "op": "access.authorize",
+   "pet": {
+    "id": "a",
+    "name": "A",
+    "owner": "alice"
+   },
+   "player": "bob",
+   "command": "pat",
+   "expect": "ok"
+  },
+  {
+   "name": "anyone may mount an unlocked pet",
+   "op": "access.authorize",
+   "pet": {
+    "id": "a",
+    "name": "A",
+    "owner": "alice"
+   },
+   "player": "bob",
+   "command": "mount",
+   "expect": "ok"
+  },
+  {
+   "name": "only the owner gives orders",
+   "op": "access.authorize",
+   "pet": {
+    "id": "a",
+    "name": "A",
+    "owner": "alice"
+   },
+   "player": "bob",
+   "command": "follow",
+   "expect": "not_owner"
+  },
+  {
+   "name": "only the owner manages",
+   "op": "access.authorize",
+   "pet": {
+    "id": "a",
+    "name": "A",
+    "owner": "alice"
+   },
+   "player": "bob",
+   "command": "rename",
+   "expect": "not_owner"
+  },
+  {
+   "name": "the owner gives orders",
+   "op": "access.authorize",
+   "pet": {
+    "id": "a",
+    "name": "A",
+    "owner": "alice"
+   },
+   "player": "alice",
+   "command": "gather",
+   "expect": "ok"
+  },
+  {
+   "name": "the owner may release",
+   "op": "access.authorize",
+   "pet": {
+    "id": "a",
+    "name": "A",
+    "owner": "alice"
+   },
+   "player": "alice",
+   "command": "release",
+   "expect": "ok"
+  },
+  {
+   "name": "a stranger may not pat a locked pet",
+   "op": "access.authorize",
+   "pet": {
+    "id": "a",
+    "name": "A",
+    "owner": "alice",
+    "locked": true,
+    "trusted": [
+     "carol"
+    ]
+   },
+   "player": "bob",
+   "command": "pat",
+   "expect": "no_access"
+  },
+  {
+   "name": "a stranger may not mount a locked pet",
+   "op": "access.authorize",
+   "pet": {
+    "id": "a",
+    "name": "A",
+    "owner": "alice",
+    "locked": true,
+    "trusted": [
+     "carol"
+    ]
+   },
+   "player": "bob",
+   "command": "mount",
+   "expect": "no_access"
+  },
+  {
+   "name": "a trusted player may pat a locked pet",
+   "op": "access.authorize",
+   "pet": {
+    "id": "a",
+    "name": "A",
+    "owner": "alice",
+    "locked": true,
+    "trusted": [
+     "carol"
+    ]
+   },
+   "player": "carol",
+   "command": "pat",
+   "expect": "ok"
+  },
+  {
+   "name": "a trusted player may mount a locked pet",
+   "op": "access.authorize",
+   "pet": {
+    "id": "a",
+    "name": "A",
+    "owner": "alice",
+    "locked": true,
+    "trusted": [
+     "carol"
+    ]
+   },
+   "player": "carol",
+   "command": "mount",
+   "expect": "ok"
+  },
+  {
+   "name": "a trusted player may not order by default",
+   "op": "access.authorize",
+   "pet": {
+    "id": "a",
+    "name": "A",
+    "owner": "alice",
+    "locked": true,
+    "trusted": [
+     "carol"
+    ]
+   },
+   "player": "carol",
+   "command": "stay",
+   "expect": "not_owner"
+  },
+  {
+   "name": "a trusted player may order when allowed",
+   "op": "access.authorize",
+   "pet": {
+    "id": "a",
+    "name": "A",
+    "owner": "alice",
+    "locked": true,
+    "trusted": [
+     "carol"
+    ]
+   },
+   "player": "carol",
+   "command": "stay",
+   "expect": "ok",
+   "rules": {
+    "trustedCanOrder": true
+   }
+  },
+  {
+   "name": "trusted-can-order does not open orders to strangers",
+   "op": "access.authorize",
+   "pet": {
+    "id": "a",
+    "name": "A",
+    "owner": "alice",
+    "locked": true,
+    "trusted": [
+     "carol"
+    ]
+   },
+   "player": "bob",
+   "command": "stay",
+   "expect": "not_owner",
+   "rules": {
+    "trustedCanOrder": true
+   }
+  },
+  {
+   "name": "a trusted player may not manage",
+   "op": "access.authorize",
+   "pet": {
+    "id": "a",
+    "name": "A",
+    "owner": "alice",
+    "locked": true,
+    "trusted": [
+     "carol"
+    ]
+   },
+   "player": "carol",
+   "command": "lock",
+   "expect": "not_owner",
+   "rules": {
+    "trustedCanOrder": true
+   }
+  },
+  {
+   "name": "the owner may view a locked pet",
+   "op": "access.authorize",
+   "pet": {
+    "id": "a",
+    "name": "A",
+    "owner": "alice",
+    "locked": true,
+    "trusted": [
+     "carol"
+    ]
+   },
+   "player": "alice",
+   "command": "view",
+   "expect": "ok"
+  },
+  {
+   "name": "nobody (empty id) on a locked pet",
+   "op": "access.authorize",
+   "pet": {
+    "id": "a",
+    "name": "A",
+    "owner": "alice",
+    "locked": true,
+    "trusted": [
+     "carol"
+    ]
+   },
+   "player": "",
+   "command": "view",
+   "expect": "no_access"
+  },
+  {
+   "name": "nobody (empty id) on an unlocked pet",
+   "op": "access.authorize",
+   "pet": {
+    "id": "a",
+    "name": "A",
+    "owner": "alice"
+   },
+   "player": "",
+   "command": "view",
+   "expect": "ok"
+  },
+  {
+   "name": "nobody (empty id) cannot order",
+   "op": "access.authorize",
+   "pet": {
+    "id": "a",
+    "name": "A",
+    "owner": ""
+   },
+   "player": "",
+   "command": "follow",
+   "expect": "not_owner"
+  },
+  {
+   "name": "group of view",
+   "op": "access.group",
+   "command": "view",
+   "expect": "interact"
+  },
+  {
+   "name": "group of feed",
+   "op": "access.group",
+   "command": "feed",
+   "expect": "interact"
+  },
+  {
+   "name": "group of recall",
+   "op": "access.group",
+   "command": "recall",
+   "expect": "order"
+  },
+  {
+   "name": "group of send",
+   "op": "access.group",
+   "command": "send",
+   "expect": "order"
+  },
+  {
+   "name": "group of transfer",
+   "op": "access.group",
+   "command": "transfer",
+   "expect": "manage"
+  },
+  {
+   "name": "group of untrust",
+   "op": "access.group",
+   "command": "untrust",
+   "expect": "manage"
+  },
+  {
+   "name": "grant adds a trusted player",
+   "op": "access.grant",
+   "pet": {
+    "id": "a",
+    "name": "A",
+    "owner": "alice"
+   },
+   "player": "bob",
+   "expect": {
+    "changed": true,
+    "pet": {
+     "trusted": [
+      "bob"
+     ]
+    }
+   }
+  },
+  {
+   "name": "grant twice changes nothing",
+   "op": "access.grant",
+   "pet": {
+    "id": "a",
+    "name": "A",
+    "owner": "alice",
+    "trusted": [
+     "bob"
+    ]
+   },
+   "player": "bob",
+   "expect": {
+    "changed": false,
+    "pet": {
+     "trusted": [
+      "bob"
+     ]
+    }
+   }
+  },
+  {
+   "name": "the owner is never on the trusted list",
+   "op": "access.grant",
+   "pet": {
+    "id": "a",
+    "name": "A",
+    "owner": "alice"
+   },
+   "player": "alice",
+   "expect": {
+    "changed": false,
+    "pet": {
+     "trusted": []
+    }
+   }
+  },
+  {
+   "name": "grant an empty id",
+   "op": "access.grant",
+   "pet": {
+    "id": "a",
+    "name": "A",
+    "owner": "alice"
+   },
+   "player": "",
+   "expect": {
+    "changed": false,
+    "pet": {
+     "trusted": []
+    }
+   }
+  },
+  {
+   "name": "grant cleans the id",
+   "op": "access.grant",
+   "pet": {
+    "id": "a",
+    "name": "A",
+    "owner": "alice"
+   },
+   "player": "dave!",
+   "expect": {
+    "changed": true,
+    "pet": {
+     "trusted": [
+      "dave"
+     ]
+    }
+   }
+  },
+  {
+   "name": "revoke removes",
+   "op": "access.revoke",
+   "pet": {
+    "id": "a",
+    "name": "A",
+    "owner": "alice",
+    "trusted": [
+     "bob",
+     "carol"
+    ]
+   },
+   "player": "bob",
+   "expect": {
+    "changed": true,
+    "pet": {
+     "trusted": [
+      "carol"
+     ]
+    }
+   }
+  },
+  {
+   "name": "revoke someone not trusted",
+   "op": "access.revoke",
+   "pet": {
+    "id": "a",
+    "name": "A",
+    "owner": "alice",
+    "trusted": [
+     "bob"
+    ]
+   },
+   "player": "zed",
+   "expect": {
+    "changed": false,
+    "pet": {
+     "trusted": [
+      "bob"
+     ]
+    }
+   }
+  },
+  {
+   "name": "transfer to a trusted player",
+   "op": "access.transfer",
+   "pet": {
+    "id": "a",
+    "name": "A",
+    "owner": "alice",
+    "trusted": [
+     "bob",
+     "carol"
+    ]
+   },
+   "from": "alice",
+   "to": "bob",
+   "recipientCount": 0,
+   "recipientLimit": 10,
+   "expect": {
+    "result": "ok",
+    "pet": {
+     "owner": "bob",
+     "trusted": [
+      "carol"
+     ]
+    }
+   }
+  },
+  {
+   "name": "transfer by someone else",
+   "op": "access.transfer",
+   "pet": {
+    "id": "a",
+    "name": "A",
+    "owner": "alice"
+   },
+   "from": "bob",
+   "to": "carol",
+   "recipientCount": 0,
+   "recipientLimit": 10,
+   "expect": {
+    "result": "not_owner",
+    "pet": {
+     "owner": "alice"
+    }
+   }
+  },
+  {
+   "name": "transfer to yourself",
+   "op": "access.transfer",
+   "pet": {
+    "id": "a",
+    "name": "A",
+    "owner": "alice"
+   },
+   "from": "alice",
+   "to": "alice",
+   "recipientCount": 0,
+   "recipientLimit": 10,
+   "expect": {
+    "result": "same_owner",
+    "pet": {
+     "owner": "alice"
+    }
+   }
+  },
+  {
+   "name": "transfer to nobody",
+   "op": "access.transfer",
+   "pet": {
+    "id": "a",
+    "name": "A",
+    "owner": "alice"
+   },
+   "from": "alice",
+   "to": "!!",
+   "recipientCount": 0,
+   "recipientLimit": 10,
+   "expect": {
+    "result": "same_owner",
+    "pet": {
+     "owner": "alice"
+    }
+   }
+  },
+  {
+   "name": "transfer to a full roster",
+   "op": "access.transfer",
+   "pet": {
+    "id": "a",
+    "name": "A",
+    "owner": "alice"
+   },
+   "from": "alice",
+   "to": "bob",
+   "recipientCount": 10,
+   "recipientLimit": 10,
+   "expect": {
+    "result": "recipient_at_limit",
+    "pet": {
+     "owner": "alice"
+    }
+   }
+  },
+  {
+   "name": "owned by: roster order",
+   "op": "access.ownedBy",
+   "pets": [
+    {
+     "id": "a",
+     "name": "A",
+     "owner": "alice"
+    },
+    {
+     "id": "b",
+     "name": "B",
+     "owner": "bob"
+    },
+    {
+     "id": "c",
+     "name": "C",
+     "owner": "alice"
+    }
+   ],
+   "owner": "alice",
+   "expect": [
+    "a",
+    "c"
+   ]
+  }
+ ]
+}

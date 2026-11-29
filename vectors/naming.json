@@ -1,0 +1,436 @@
+{
+ "suite": "naming",
+ "spec": "SPEC.md section 8",
+ "cases": [
+  {
+   "name": "clean 'Biscuit'",
+   "op": "name.clean",
+   "raw": "Biscuit",
+   "expect": "Biscuit"
+  },
+  {
+   "name": "clean '  Max  '",
+   "op": "name.clean",
+   "raw": "  Max  ",
+   "expect": "Max"
+  },
+  {
+   "name": "clean 'Sir Barks-a-Lot!!'",
+   "op": "name.clean",
+   "raw": "Sir Barks-a-Lot!!",
+   "expect": "Sir Barks-a-Lot"
+  },
+  {
+   "name": "clean \"O'Malley\"",
+   "op": "name.clean",
+   "raw": "O'Malley",
+   "expect": "O'Malley"
+  },
+  {
+   "name": "clean 'a,b;c|d'",
+   "op": "name.clean",
+   "raw": "a,b;c|d",
+   "expect": "abcd"
+  },
+  {
+   "name": "clean 'Bartholomew the Great'",
+   "op": "name.clean",
+   "raw": "Bartholomew the Great",
+   "expect": "Bartholomew the"
+  },
+  {
+   "name": "clean 'Zoë'",
+   "op": "name.clean",
+   "raw": "Zoë",
+   "expect": "Zoë"
+  },
+  {
+   "name": "clean '名前'",
+   "op": "name.clean",
+   "raw": "名前",
+   "expect": "名前"
+  },
+  {
+   "name": "clean 'x²'",
+   "op": "name.clean",
+   "raw": "x²",
+   "expect": "x"
+  },
+  {
+   "name": "clean 'Rex_2'",
+   "op": "name.clean",
+   "raw": "Rex_2",
+   "expect": "Rex2"
+  },
+  {
+   "name": "clean ''",
+   "op": "name.clean",
+   "raw": "",
+   "expect": ""
+  },
+  {
+   "name": "clean '!!!'",
+   "op": "name.clean",
+   "raw": "!!!",
+   "expect": ""
+  },
+  {
+   "name": "clean '<b>Rex</b>'",
+   "op": "name.clean",
+   "raw": "<b>Rex</b>",
+   "expect": "bRexb"
+  },
+  {
+   "name": "clean 'Re\\tx'",
+   "op": "name.clean",
+   "raw": "Re\tx",
+   "expect": "Rex"
+  },
+  {
+   "name": "clean None",
+   "op": "name.clean",
+   "raw": null,
+   "expect": ""
+  },
+  {
+   "name": "clean with Minecraft-style rules keeps underscores",
+   "op": "name.clean",
+   "raw": "Steve's_Pet",
+   "rules": {
+    "maxLength": 20,
+    "extraChars": "'_-",
+    "reserved": [
+     "cancel"
+    ],
+    "defaultTemplate": "{owner}'s_Pet"
+   },
+   "expect": "Steve's_Pet"
+  },
+  {
+   "name": "validate 'Biscuit' taken []",
+   "op": "name.validate",
+   "raw": "Biscuit",
+   "taken": [],
+   "expect": {
+    "result": "ok",
+    "name": "Biscuit"
+   }
+  },
+  {
+   "name": "validate 'biscuit' taken ['Biscuit']",
+   "op": "name.validate",
+   "raw": "biscuit",
+   "taken": [
+    "Biscuit"
+   ],
+   "expect": {
+    "result": "taken",
+    "name": "biscuit"
+   }
+  },
+  {
+   "name": "validate 'Cancel' taken []",
+   "op": "name.validate",
+   "raw": "Cancel",
+   "taken": [],
+   "expect": {
+    "result": "reserved",
+    "name": "Cancel"
+   }
+  },
+  {
+   "name": "validate '!!!' taken []",
+   "op": "name.validate",
+   "raw": "!!!",
+   "taken": [],
+   "expect": {
+    "result": "empty",
+    "name": ""
+   }
+  },
+  {
+   "name": "validate 'Bartholomew the Great' taken []",
+   "op": "name.validate",
+   "raw": "Bartholomew the Great",
+   "taken": [],
+   "expect": {
+    "result": "too_long",
+    "name": "Bartholomew the Great"
+   }
+  },
+  {
+   "name": "validate '  Max  ' taken ['Rex']",
+   "op": "name.validate",
+   "raw": "  Max  ",
+   "taken": [
+    "Rex"
+   ],
+   "expect": {
+    "result": "ok",
+    "name": "Max"
+   }
+  },
+  {
+   "name": "validate 'Rex!' taken ['rex']",
+   "op": "name.validate",
+   "raw": "Rex!",
+   "taken": [
+    "rex"
+   ],
+   "expect": {
+    "result": "taken",
+    "name": "Rex"
+   }
+  },
+  {
+   "name": "validate 'Bartholomew the Great' taken [] (Minecraft rules)",
+   "op": "name.validate",
+   "raw": "Bartholomew the Great",
+   "taken": [],
+   "expect": {
+    "result": "ok",
+    "name": "BartholomewtheGreat"
+   },
+   "rules": {
+    "maxLength": 20,
+    "extraChars": "'_-",
+    "reserved": [
+     "cancel"
+    ],
+    "defaultTemplate": "{owner}'s_Pet"
+   }
+  },
+  {
+   "name": "validate 'Constantinople the Magnificent' taken [] (Minecraft rules)",
+   "op": "name.validate",
+   "raw": "Constantinople the Magnificent",
+   "taken": [],
+   "expect": {
+    "result": "too_long",
+    "name": "ConstantinopletheMagnificent"
+   },
+   "rules": {
+    "maxLength": 20,
+    "extraChars": "'_-",
+    "reserved": [
+     "cancel"
+    ],
+    "defaultTemplate": "{owner}'s_Pet"
+   }
+  },
+  {
+   "name": "validate \"Steve's_Pet\" taken ['Other'] (Minecraft rules)",
+   "op": "name.validate",
+   "raw": "Steve's_Pet",
+   "taken": [
+    "Other"
+   ],
+   "expect": {
+    "result": "ok",
+    "name": "Steve's_Pet"
+   },
+   "rules": {
+    "maxLength": 20,
+    "extraChars": "'_-",
+    "reserved": [
+     "cancel"
+    ],
+    "defaultTemplate": "{owner}'s_Pet"
+   }
+  },
+  {
+   "name": "validate 'exactly sixteen!' taken []",
+   "op": "name.validate",
+   "raw": "exactly sixteen!",
+   "taken": [],
+   "expect": {
+    "result": "ok",
+    "name": "exactly sixteen"
+   }
+  },
+  {
+   "name": "default name for 'Steve'",
+   "op": "name.default",
+   "owner": "Steve",
+   "expect": "Steve's pet"
+  },
+  {
+   "name": "default name for 'Alexandria'",
+   "op": "name.default",
+   "owner": "Alexandria",
+   "expect": "Alexandria's pet"
+  },
+  {
+   "name": "default name for 'Maximilianus'",
+   "op": "name.default",
+   "owner": "Maximilianus",
+   "expect": "Maximilianus's p"
+  },
+  {
+   "name": "default name for 'Steve' (Minecraft rules)",
+   "op": "name.default",
+   "owner": "Steve",
+   "expect": "Steve's_Pet",
+   "rules": {
+    "maxLength": 20,
+    "extraChars": "'_-",
+    "reserved": [
+     "cancel"
+    ],
+    "defaultTemplate": "{owner}'s_Pet"
+   }
+  },
+  {
+   "name": "default name for ''",
+   "op": "name.default",
+   "owner": "",
+   "expect": "'s pet"
+  },
+  {
+   "name": "suggest 3 seed 7 taken 1",
+   "op": "name.suggest",
+   "pool": [
+    "Biscuit",
+    "Buddy",
+    "Rex",
+    "Daisy",
+    "Max",
+    "Luna",
+    "Pepper",
+    "Scout",
+    "Rosie",
+    "Duke",
+    "Waffles",
+    "Bandit"
+   ],
+   "count": 3,
+   "seed": 7,
+   "taken": [
+    "Rex"
+   ],
+   "expect": [
+    "Scout",
+    "Luna",
+    "Buddy"
+   ]
+  },
+  {
+   "name": "suggest 5 seed 1 taken 0",
+   "op": "name.suggest",
+   "pool": [
+    "Biscuit",
+    "Buddy",
+    "Rex",
+    "Daisy",
+    "Max",
+    "Luna",
+    "Pepper",
+    "Scout",
+    "Rosie",
+    "Duke",
+    "Waffles",
+    "Bandit"
+   ],
+   "count": 5,
+   "seed": 1,
+   "taken": [],
+   "expect": [
+    "Max",
+    "Waffles",
+    "Rex",
+    "Pepper",
+    "Duke"
+   ]
+  },
+  {
+   "name": "suggest 4 seed 99 taken 2",
+   "op": "name.suggest",
+   "pool": [
+    "Biscuit",
+    "Buddy",
+    "Rex",
+    "Daisy",
+    "Max",
+    "Luna",
+    "Pepper",
+    "Scout",
+    "Rosie",
+    "Duke",
+    "Waffles",
+    "Bandit"
+   ],
+   "count": 4,
+   "seed": 99,
+   "taken": [
+    "biscuit",
+    "BUDDY"
+   ],
+   "expect": [
+    "Daisy",
+    "Bandit",
+    "Luna",
+    "Scout"
+   ]
+  },
+  {
+   "name": "suggest 2 seed 3 taken 12",
+   "op": "name.suggest",
+   "pool": [
+    "Biscuit",
+    "Buddy",
+    "Rex",
+    "Daisy",
+    "Max",
+    "Luna",
+    "Pepper",
+    "Scout",
+    "Rosie",
+    "Duke",
+    "Waffles",
+    "Bandit"
+   ],
+   "count": 2,
+   "seed": 3,
+   "taken": [
+    "Biscuit",
+    "Buddy",
+    "Rex",
+    "Daisy",
+    "Max",
+    "Luna",
+    "Pepper",
+    "Scout",
+    "Rosie",
+    "Duke",
+    "Waffles",
+    "Bandit"
+   ],
+   "expect": [
+    "Luna",
+    "Duke"
+   ]
+  },
+  {
+   "name": "suggest 0 seed 5 taken 0",
+   "op": "name.suggest",
+   "pool": [
+    "Biscuit",
+    "Buddy",
+    "Rex",
+    "Daisy",
+    "Max",
+    "Luna",
+    "Pepper",
+    "Scout",
+    "Rosie",
+    "Duke",
+    "Waffles",
+    "Bandit"
+   ],
+   "count": 0,
+   "seed": 5,
+   "taken": [],
+   "expect": []
+  }
+ ]
+}

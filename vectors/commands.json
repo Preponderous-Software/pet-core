@@ -1,0 +1,1097 @@
+{
+ "suite": "commands",
+ "spec": "SPEC.md section 7",
+ "cases": [
+  {
+   "name": "quick tap",
+   "op": "press.run",
+   "steps": [
+    {
+     "do": "start",
+     "id": "a",
+     "now": 0
+    },
+    {
+     "do": "tick",
+     "now": 0.1,
+     "keyDown": true,
+     "onPet": true,
+     "expect": "pending"
+    },
+    {
+     "do": "tick",
+     "now": 0.2,
+     "keyDown": false,
+     "onPet": true,
+     "expect": "tap"
+    },
+    {
+     "do": "active",
+     "expect": false
+    },
+    {
+     "do": "tick",
+     "now": 0.3,
+     "keyDown": false,
+     "onPet": true,
+     "expect": "none"
+    }
+   ]
+  },
+  {
+   "name": "hold fires once",
+   "op": "press.run",
+   "steps": [
+    {
+     "do": "start",
+     "id": "a",
+     "now": 0
+    },
+    {
+     "do": "tick",
+     "now": 0.25,
+     "keyDown": true,
+     "onPet": true,
+     "expect": "pending"
+    },
+    {
+     "do": "fill",
+     "now": 0.31,
+     "expect": 0.5
+    },
+    {
+     "do": "tick",
+     "now": 0.5,
+     "keyDown": true,
+     "onPet": true,
+     "expect": "hold"
+    },
+    {
+     "do": "fill",
+     "now": 0.6,
+     "expect": 0
+    },
+    {
+     "do": "tick",
+     "now": 0.7,
+     "keyDown": true,
+     "onPet": true,
+     "expect": "none"
+    },
+    {
+     "do": "active",
+     "expect": true
+    },
+    {
+     "do": "tick",
+     "now": 0.8,
+     "keyDown": false,
+     "onPet": true,
+     "expect": "none"
+    },
+    {
+     "do": "active",
+     "expect": false
+    }
+   ]
+  },
+  {
+   "name": "a slow release without a hold tick is nothing",
+   "op": "press.run",
+   "steps": [
+    {
+     "do": "start",
+     "id": "a",
+     "now": 0
+    },
+    {
+     "do": "tick",
+     "now": 0.6,
+     "keyDown": false,
+     "onPet": true,
+     "expect": "none"
+    }
+   ]
+  },
+  {
+   "name": "a short look-away is forgiven",
+   "op": "press.run",
+   "steps": [
+    {
+     "do": "start",
+     "id": "a",
+     "now": 0
+    },
+    {
+     "do": "tick",
+     "now": 0.1,
+     "keyDown": true,
+     "onPet": false,
+     "expect": "pending"
+    },
+    {
+     "do": "tick",
+     "now": 0.2,
+     "keyDown": true,
+     "onPet": true,
+     "expect": "pending"
+    },
+    {
+     "do": "tick",
+     "now": 0.5,
+     "keyDown": true,
+     "onPet": true,
+     "expect": "hold"
+    }
+   ]
+  },
+  {
+   "name": "a long look-away swallows the press",
+   "op": "press.run",
+   "steps": [
+    {
+     "do": "start",
+     "id": "a",
+     "now": 0
+    },
+    {
+     "do": "tick",
+     "now": 0.1,
+     "keyDown": true,
+     "onPet": false,
+     "expect": "pending"
+    },
+    {
+     "do": "tick",
+     "now": 0.2,
+     "keyDown": true,
+     "onPet": false,
+     "expect": "pending"
+    },
+    {
+     "do": "tick",
+     "now": 0.36,
+     "keyDown": true,
+     "onPet": false,
+     "expect": "none"
+    },
+    {
+     "do": "tick",
+     "now": 0.6,
+     "keyDown": true,
+     "onPet": true,
+     "expect": "none"
+    },
+    {
+     "do": "active",
+     "expect": true
+    },
+    {
+     "do": "tick",
+     "now": 0.7,
+     "keyDown": false,
+     "onPet": true,
+     "expect": "none"
+    },
+    {
+     "do": "active",
+     "expect": false
+    }
+   ]
+  },
+  {
+   "name": "fill waits for the delay",
+   "op": "press.run",
+   "steps": [
+    {
+     "do": "start",
+     "id": "a",
+     "now": 0
+    },
+    {
+     "do": "fill",
+     "now": 0.1,
+     "expect": 0
+    },
+    {
+     "do": "fill",
+     "now": 0.12,
+     "expect": 0
+    },
+    {
+     "do": "fill",
+     "now": 0.5,
+     "expect": 1
+    },
+    {
+     "do": "fill",
+     "now": 2,
+     "expect": 1
+    }
+   ]
+  },
+  {
+   "name": "no press going on",
+   "op": "press.run",
+   "steps": [
+    {
+     "do": "tick",
+     "now": 1,
+     "keyDown": true,
+     "onPet": true,
+     "expect": "none"
+    },
+    {
+     "do": "fill",
+     "now": 1,
+     "expect": 0
+    },
+    {
+     "do": "active",
+     "expect": false
+    }
+   ]
+  },
+  {
+   "name": "a new press replaces the old one",
+   "op": "press.run",
+   "steps": [
+    {
+     "do": "start",
+     "id": "a",
+     "now": 0
+    },
+    {
+     "do": "start",
+     "id": "b",
+     "now": 0.1
+    },
+    {
+     "do": "id",
+     "expect": "b"
+    },
+    {
+     "do": "tick",
+     "now": 0.2,
+     "keyDown": false,
+     "onPet": true,
+     "expect": "tap"
+    }
+   ]
+  },
+  {
+   "name": "cancel ends the press",
+   "op": "press.run",
+   "steps": [
+    {
+     "do": "start",
+     "id": "a",
+     "now": 0
+    },
+    {
+     "do": "cancel"
+    },
+    {
+     "do": "active",
+     "expect": false
+    },
+    {
+     "do": "tick",
+     "now": 0.6,
+     "keyDown": true,
+     "onPet": true,
+     "expect": "none"
+    }
+   ]
+  },
+  {
+   "name": "tuned hold time",
+   "op": "press.run",
+   "steps": [
+    {
+     "do": "rules",
+     "rules": {
+      "holdSeconds": 1.0
+     }
+    },
+    {
+     "do": "start",
+     "id": "a",
+     "now": 0
+    },
+    {
+     "do": "tick",
+     "now": 0.6,
+     "keyDown": true,
+     "onPet": true,
+     "expect": "pending"
+    },
+    {
+     "do": "tick",
+     "now": 1.0,
+     "keyDown": true,
+     "onPet": true,
+     "expect": "hold"
+    }
+   ]
+  },
+  {
+   "name": "send: ok: lands on the walkable point",
+   "op": "send.validate",
+   "from": [
+    0,
+    1.6,
+    0
+   ],
+   "hit": true,
+   "hitPoint": [
+    0,
+    0,
+    10
+   ],
+   "normalY": 1,
+   "sampled": true,
+   "navPoint": [
+    0.5,
+    0.1,
+    10
+   ],
+   "expect": {
+    "result": "ok",
+    "target": [
+     0.5,
+     0.1,
+     10
+    ]
+   }
+  },
+  {
+   "name": "send: sky: no spot",
+   "op": "send.validate",
+   "from": [
+    0,
+    1.6,
+    0
+   ],
+   "hit": false,
+   "hitPoint": [
+    0,
+    0,
+    0
+   ],
+   "normalY": 1,
+   "sampled": true,
+   "navPoint": [
+    0,
+    0,
+    0
+   ],
+   "expect": {
+    "result": "no_spot",
+    "target": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "send: past the range",
+   "op": "send.validate",
+   "from": [
+    0,
+    1.6,
+    0
+   ],
+   "hit": true,
+   "hitPoint": [
+    0,
+    0,
+    31
+   ],
+   "normalY": 1,
+   "sampled": true,
+   "navPoint": [
+    0,
+    0,
+    31
+   ],
+   "expect": {
+    "result": "too_far",
+    "target": [
+     0,
+     0,
+     31
+    ]
+   }
+  },
+  {
+   "name": "send: just inside the range",
+   "op": "send.validate",
+   "from": [
+    0,
+    1.6,
+    0
+   ],
+   "hit": true,
+   "hitPoint": [
+    0,
+    0,
+    29.9
+   ],
+   "normalY": 1,
+   "sampled": true,
+   "navPoint": [
+    0,
+    0,
+    29.9
+   ],
+   "expect": {
+    "result": "ok",
+    "target": [
+     0,
+     0,
+     29.9
+    ]
+   }
+  },
+  {
+   "name": "send: a wall is not ground",
+   "op": "send.validate",
+   "from": [
+    0,
+    1.6,
+    0
+   ],
+   "hit": true,
+   "hitPoint": [
+    0,
+    1,
+    10
+   ],
+   "normalY": 0.2,
+   "sampled": true,
+   "navPoint": [
+    0,
+    0,
+    10
+   ],
+   "expect": {
+    "result": "not_ground",
+    "target": [
+     0,
+     1,
+     10
+    ]
+   }
+  },
+  {
+   "name": "send: a slope at the limit is ground",
+   "op": "send.validate",
+   "from": [
+    0,
+    1.6,
+    0
+   ],
+   "hit": true,
+   "hitPoint": [
+    0,
+    0,
+    10
+   ],
+   "normalY": 0.6,
+   "sampled": true,
+   "navPoint": [
+    0,
+    0,
+    10
+   ],
+   "expect": {
+    "result": "ok",
+    "target": [
+     0,
+     0,
+     10
+    ]
+   }
+  },
+  {
+   "name": "send: no walkable point",
+   "op": "send.validate",
+   "from": [
+    0,
+    1.6,
+    0
+   ],
+   "hit": true,
+   "hitPoint": [
+    0,
+    0,
+    10
+   ],
+   "normalY": 1,
+   "sampled": false,
+   "navPoint": [
+    0,
+    0,
+    0
+   ],
+   "expect": {
+    "result": "no_path",
+    "target": [
+     0,
+     0,
+     10
+    ]
+   }
+  },
+  {
+   "name": "send: walkable point too far sideways",
+   "op": "send.validate",
+   "from": [
+    0,
+    1.6,
+    0
+   ],
+   "hit": true,
+   "hitPoint": [
+    0,
+    0,
+    10
+   ],
+   "normalY": 1,
+   "sampled": true,
+   "navPoint": [
+    1.3,
+    0,
+    10
+   ],
+   "expect": {
+    "result": "no_path",
+    "target": [
+     0,
+     0,
+     10
+    ]
+   }
+  },
+  {
+   "name": "send: walkable point far below (a roof)",
+   "op": "send.validate",
+   "from": [
+    0,
+    1.6,
+    0
+   ],
+   "hit": true,
+   "hitPoint": [
+    0,
+    0,
+    10
+   ],
+   "normalY": 1,
+   "sampled": true,
+   "navPoint": [
+    0,
+    -2,
+    10
+   ],
+   "expect": {
+    "result": "no_path",
+    "target": [
+     0,
+     0,
+     10
+    ]
+   }
+  },
+  {
+   "name": "pick: the nearest following pet",
+   "op": "send.pick",
+   "pets": [
+    {
+     "id": "a",
+     "mode": "follow",
+     "distance": 5
+    },
+    {
+     "id": "b",
+     "mode": "stay",
+     "distance": 1
+    },
+    {
+     "id": "c",
+     "mode": "follow",
+     "distance": 2
+    },
+    {
+     "id": "d",
+     "mode": "home",
+     "distance": 0.5
+    },
+    {
+     "id": "e",
+     "mode": "follow",
+     "distance": 2
+    },
+    {
+     "id": "",
+     "mode": "follow",
+     "distance": 0
+    }
+   ],
+   "all": false,
+   "expect": [
+    "c"
+   ]
+  },
+  {
+   "name": "pick all: following pets nearest first, ties in order",
+   "op": "send.pick",
+   "pets": [
+    {
+     "id": "a",
+     "mode": "follow",
+     "distance": 5
+    },
+    {
+     "id": "b",
+     "mode": "stay",
+     "distance": 1
+    },
+    {
+     "id": "c",
+     "mode": "follow",
+     "distance": 2
+    },
+    {
+     "id": "d",
+     "mode": "home",
+     "distance": 0.5
+    },
+    {
+     "id": "e",
+     "mode": "follow",
+     "distance": 2
+    },
+    {
+     "id": "",
+     "mode": "follow",
+     "distance": 0
+    }
+   ],
+   "all": true,
+   "expect": [
+    "c",
+    "e",
+    "a"
+   ]
+  },
+  {
+   "name": "pick: nobody following",
+   "op": "send.pick",
+   "pets": [
+    {
+     "id": "b",
+     "mode": "stay",
+     "distance": 1
+    },
+    {
+     "id": "d",
+     "mode": "home",
+     "distance": 0.5
+    }
+   ],
+   "all": true,
+   "expect": []
+  },
+  {
+   "name": "pick: wandering pets are left alone",
+   "op": "send.pick",
+   "pets": [
+    {
+     "id": "w",
+     "mode": "wander",
+     "distance": 1
+    }
+   ],
+   "all": false,
+   "expect": []
+  },
+  {
+   "name": "spread 0 of 1",
+   "op": "send.spread",
+   "spot": [
+    1,
+    0,
+    1
+   ],
+   "index": 0,
+   "count": 1,
+   "expect": [
+    1,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "spread 0 of 4",
+   "op": "send.spread",
+   "spot": [
+    1,
+    0,
+    1
+   ],
+   "index": 0,
+   "count": 4,
+   "expect": [
+    1.9,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "spread 1 of 4",
+   "op": "send.spread",
+   "spot": [
+    1,
+    0,
+    1
+   ],
+   "index": 1,
+   "count": 4,
+   "expect": [
+    1,
+    0,
+    1.9
+   ]
+  },
+  {
+   "name": "spread 2 of 4",
+   "op": "send.spread",
+   "spot": [
+    1,
+    0,
+    1
+   ],
+   "index": 2,
+   "count": 4,
+   "expect": [
+    0.1,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "spread -1 of 4",
+   "op": "send.spread",
+   "spot": [
+    1,
+    0,
+    1
+   ],
+   "index": -1,
+   "count": 4,
+   "expect": [
+    1,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "spread 1 of 3",
+   "op": "send.spread",
+   "spot": [
+    1,
+    0,
+    1
+   ],
+   "index": 1,
+   "count": 3,
+   "expect": [
+    0.5500000000000003,
+    0,
+    1.779422863405995
+   ]
+  },
+  {
+   "name": "looked at: straight ahead",
+   "op": "send.lookedAt",
+   "eye": [
+    0,
+    1.5,
+    0
+   ],
+   "forward": [
+    0,
+    0,
+    1
+   ],
+   "points": [
+    [
+     0,
+     1.5,
+     5
+    ]
+   ],
+   "expect": 0
+  },
+  {
+   "name": "looked at: a little off the ray",
+   "op": "send.lookedAt",
+   "eye": [
+    0,
+    1.5,
+    0
+   ],
+   "forward": [
+    0,
+    0,
+    1
+   ],
+   "points": [
+    [
+     0.5,
+     1.5,
+     5
+    ]
+   ],
+   "expect": 0
+  },
+  {
+   "name": "looked at: outside the cone",
+   "op": "send.lookedAt",
+   "eye": [
+    0,
+    1.5,
+    0
+   ],
+   "forward": [
+    0,
+    0,
+    1
+   ],
+   "points": [
+    [
+     0.7,
+     1.5,
+     5
+    ]
+   ],
+   "expect": -1
+  },
+  {
+   "name": "looked at: behind the eye",
+   "op": "send.lookedAt",
+   "eye": [
+    0,
+    1.5,
+    0
+   ],
+   "forward": [
+    0,
+    0,
+    1
+   ],
+   "points": [
+    [
+     0,
+     1.5,
+     -5
+    ]
+   ],
+   "expect": -1
+  },
+  {
+   "name": "looked at: beyond the range",
+   "op": "send.lookedAt",
+   "eye": [
+    0,
+    1.5,
+    0
+   ],
+   "forward": [
+    0,
+    0,
+    1
+   ],
+   "points": [
+    [
+     0,
+     1.5,
+     31
+    ]
+   ],
+   "expect": -1
+  },
+  {
+   "name": "looked at: the clearly nearer to the ray wins",
+   "op": "send.lookedAt",
+   "eye": [
+    0,
+    1.5,
+    0
+   ],
+   "forward": [
+    0,
+    0,
+    1
+   ],
+   "points": [
+    [
+     0.3,
+     1.5,
+     10
+    ],
+    [
+     0,
+     1.5,
+     5
+    ]
+   ],
+   "expect": 1
+  },
+  {
+   "name": "looked at: near-tie: the nearer pet wins",
+   "op": "send.lookedAt",
+   "eye": [
+    0,
+    1.5,
+    0
+   ],
+   "forward": [
+    0,
+    0,
+    1
+   ],
+   "points": [
+    [
+     0.1,
+     1.5,
+     10
+    ],
+    [
+     0.05,
+     1.5,
+     4
+    ]
+   ],
+   "expect": 1
+  },
+  {
+   "name": "looked at: near-tie: a farther pet does not take over",
+   "op": "send.lookedAt",
+   "eye": [
+    0,
+    1.5,
+    0
+   ],
+   "forward": [
+    0,
+    0,
+    1
+   ],
+   "points": [
+    [
+     0.05,
+     1.5,
+     4
+    ],
+    [
+     0,
+     1.5,
+     10
+    ]
+   ],
+   "expect": 0
+  },
+  {
+   "name": "looked at: no forward",
+   "op": "send.lookedAt",
+   "eye": [
+    0,
+    1.5,
+    0
+   ],
+   "forward": [
+    0,
+    0,
+    0
+   ],
+   "points": [
+    [
+     0,
+     1.5,
+     5
+    ]
+   ],
+   "expect": -1
+  },
+  {
+   "name": "looked at: the cone widens with distance (miss)",
+   "op": "send.lookedAt",
+   "eye": [
+    0,
+    1.5,
+    0
+   ],
+   "forward": [
+    0,
+    0,
+    1
+   ],
+   "points": [
+    [
+     1.0,
+     1.5,
+     25
+    ]
+   ],
+   "expect": -1
+  },
+  {
+   "name": "looked at: the cone widens with distance (hit)",
+   "op": "send.lookedAt",
+   "eye": [
+    0,
+    1.5,
+    0
+   ],
+   "forward": [
+    0,
+    0,
+    1
+   ],
+   "points": [
+    [
+     0.8,
+     1.5,
+     25
+    ]
+   ],
+   "expect": 0
+  },
+  {
+   "name": "looked at: forward need not be unit length",
+   "op": "send.lookedAt",
+   "eye": [
+    0,
+    1.5,
+    0
+   ],
+   "forward": [
+    0,
+    0,
+    7
+   ],
+   "points": [
+    [
+     0,
+     1.5,
+     5
+    ]
+   ],
+   "expect": 0
+  }
+ ]
+}

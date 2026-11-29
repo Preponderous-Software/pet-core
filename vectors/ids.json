@@ -1,0 +1,95 @@
+{
+ "suite": "ids",
+ "spec": "SPEC.md section 2.1",
+ "cases": [
+  {
+   "name": "safe 'p1a2b3'",
+   "op": "id.safe",
+   "raw": "p1a2b3",
+   "expect": "p1a2b3"
+  },
+  {
+   "name": "safe '../etc'",
+   "op": "id.safe",
+   "raw": "../etc",
+   "expect": "etc"
+  },
+  {
+   "name": "safe 'a b'",
+   "op": "id.safe",
+   "raw": "a b",
+   "expect": "ab"
+  },
+  {
+   "name": "safe 'x_y-z'",
+   "op": "id.safe",
+   "raw": "x_y-z",
+   "expect": "x_y-z"
+  },
+  {
+   "name": "safe 'aaaaaaaa...'",
+   "op": "id.safe",
+   "raw": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "expect": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  {
+   "name": "safe 'é1'",
+   "op": "id.safe",
+   "raw": "é1",
+   "expect": "é1"
+  },
+  {
+   "name": "safe ''",
+   "op": "id.safe",
+   "raw": "",
+   "expect": ""
+  },
+  {
+   "name": "safe None",
+   "op": "id.safe",
+   "raw": null,
+   "expect": ""
+  },
+  {
+   "name": "field 'dog.mutt.tan'",
+   "op": "id.field",
+   "raw": "dog.mutt.tan",
+   "expect": "dog.mutt.tan"
+  },
+  {
+   "name": "field 'dog mutt|tan'",
+   "op": "id.field",
+   "raw": "dog mutt|tan",
+   "expect": "dogmutttan"
+  },
+  {
+   "name": "field 'cat_tabby-2'",
+   "op": "id.field",
+   "raw": "cat_tabby-2",
+   "expect": "cat_tabby-2"
+  },
+  {
+   "name": "new id seed 1",
+   "op": "id.new",
+   "seed": 1,
+   "taken": [],
+   "expect": "pa087ea"
+  },
+  {
+   "name": "new id skips a taken one",
+   "op": "id.new",
+   "seed": 1,
+   "taken": [
+    "pa087ea"
+   ],
+   "expect": "p00b349"
+  },
+  {
+   "name": "new id seed 2026",
+   "op": "id.new",
+   "seed": 2026,
+   "taken": [],
+   "expect": "p749598"
+  }
+ ]
+}

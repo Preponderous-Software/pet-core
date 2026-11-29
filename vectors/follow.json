@@ -1,0 +1,4469 @@
+{
+ "suite": "follow",
+ "spec": "SPEC.md section 6",
+ "cases": [
+  {
+   "name": "walks after an owner who leaves",
+   "op": "follow.run",
+   "seed": 1,
+   "base": {
+    "mode": "follow",
+    "pet": [
+     0,
+     0,
+     0
+    ],
+    "owner": [
+     0,
+     0,
+     0
+    ],
+    "ownerForward": [
+     0,
+     0,
+     1
+    ],
+    "ownerSpeed": 0,
+    "ownerInVehicle": false,
+    "hasHome": false,
+    "home": [
+     0,
+     0,
+     0
+    ],
+    "hasStay": false,
+    "stay": [
+     0,
+     0,
+     0
+    ],
+    "followDistance": 2,
+    "homeWhenAway": false,
+    "pathBroken": false,
+    "night": false
+   },
+   "steps": [
+    {
+     "input": {
+      "owner": [
+       5,
+       0,
+       0
+      ],
+      "ownerSpeed": 1.5
+     },
+     "dt": 0.1,
+     "expect": {
+      "act": "move",
+      "pose": "walk",
+      "target": [
+       3,
+       0,
+       0
+      ],
+      "speed": 1.8,
+      "reason": "following"
+     }
+    }
+   ]
+  },
+  {
+   "name": "walk speed matches a brisk owner",
+   "op": "follow.run",
+   "seed": 1,
+   "base": {
+    "mode": "follow",
+    "pet": [
+     0,
+     0,
+     0
+    ],
+    "owner": [
+     0,
+     0,
+     0
+    ],
+    "ownerForward": [
+     0,
+     0,
+     1
+    ],
+    "ownerSpeed": 0,
+    "ownerInVehicle": false,
+    "hasHome": false,
+    "home": [
+     0,
+     0,
+     0
+    ],
+    "hasStay": false,
+    "stay": [
+     0,
+     0,
+     0
+    ],
+    "followDistance": 2,
+    "homeWhenAway": false,
+    "pathBroken": false,
+    "night": false
+   },
+   "steps": [
+    {
+     "input": {
+      "owner": [
+       5,
+       0,
+       0
+      ],
+      "ownerSpeed": 2.6
+     },
+     "dt": 0.1,
+     "expect": {
+      "act": "move",
+      "pose": "walk",
+      "target": [
+       3,
+       0,
+       0
+      ],
+      "speed": 2.6,
+      "reason": "following"
+     }
+    }
+   ]
+  },
+  {
+   "name": "start and stop slack stop chatter",
+   "op": "follow.run",
+   "seed": 1,
+   "base": {
+    "mode": "follow",
+    "pet": [
+     0,
+     0,
+     0
+    ],
+    "owner": [
+     0,
+     0,
+     0
+    ],
+    "ownerForward": [
+     0,
+     0,
+     1
+    ],
+    "ownerSpeed": 0,
+    "ownerInVehicle": false,
+    "hasHome": false,
+    "home": [
+     0,
+     0,
+     0
+    ],
+    "hasStay": false,
+    "stay": [
+     0,
+     0,
+     0
+    ],
+    "followDistance": 2,
+    "homeWhenAway": false,
+    "pathBroken": false,
+    "night": false
+   },
+   "steps": [
+    {
+     "input": {
+      "owner": [
+       3.1,
+       0,
+       0
+      ]
+     },
+     "dt": 0.1,
+     "expect": {
+      "act": "hold",
+      "pose": "stand",
+      "speed": 0,
+      "reason": "by_owner",
+      "target": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "input": {
+      "owner": [
+       3.3,
+       0,
+       0
+      ]
+     },
+     "dt": 0.1,
+     "expect": {
+      "act": "move",
+      "pose": "walk",
+      "target": [
+       1.3,
+       0,
+       0
+      ],
+      "speed": 1.8,
+      "reason": "following"
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       1.0,
+       0,
+       0
+      ],
+      "owner": [
+       3.3,
+       0,
+       0
+      ]
+     },
+     "dt": 0.1,
+     "expect": {
+      "act": "move",
+      "pose": "walk",
+      "target": [
+       1.3,
+       0,
+       0
+      ],
+      "speed": 1.8,
+      "reason": "following"
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       1.15,
+       0,
+       0
+      ],
+      "owner": [
+       3.3,
+       0,
+       0
+      ]
+     },
+     "dt": 0.1,
+     "expect": {
+      "act": "hold",
+      "pose": "stand",
+      "speed": 0,
+      "reason": "by_owner"
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       0.5,
+       0,
+       0
+      ],
+      "owner": [
+       3.3,
+       0,
+       0
+      ]
+     },
+     "dt": 0.1,
+     "expect": {
+      "act": "hold",
+      "pose": "stand",
+      "speed": 0,
+      "reason": "by_owner"
+     }
+    }
+   ]
+  },
+  {
+   "name": "runs when far behind",
+   "op": "follow.run",
+   "seed": 1,
+   "base": {
+    "mode": "follow",
+    "pet": [
+     0,
+     0,
+     0
+    ],
+    "owner": [
+     0,
+     0,
+     0
+    ],
+    "ownerForward": [
+     0,
+     0,
+     1
+    ],
+    "ownerSpeed": 0,
+    "ownerInVehicle": false,
+    "hasHome": false,
+    "home": [
+     0,
+     0,
+     0
+    ],
+    "hasStay": false,
+    "stay": [
+     0,
+     0,
+     0
+    ],
+    "followDistance": 2,
+    "homeWhenAway": false,
+    "pathBroken": false,
+    "night": false
+   },
+   "steps": [
+    {
+     "input": {
+      "owner": [
+       9,
+       0,
+       0
+      ]
+     },
+     "dt": 0.1,
+     "expect": {
+      "act": "move",
+      "pose": "run",
+      "target": [
+       7,
+       0,
+       0
+      ],
+      "speed": 5.5,
+      "reason": "catching_up"
+     }
+    }
+   ]
+  },
+  {
+   "name": "runs when the owner sprints",
+   "op": "follow.run",
+   "seed": 1,
+   "base": {
+    "mode": "follow",
+    "pet": [
+     0,
+     0,
+     0
+    ],
+    "owner": [
+     0,
+     0,
+     0
+    ],
+    "ownerForward": [
+     0,
+     0,
+     1
+    ],
+    "ownerSpeed": 0,
+    "ownerInVehicle": false,
+    "hasHome": false,
+    "home": [
+     0,
+     0,
+     0
+    ],
+    "hasStay": false,
+    "stay": [
+     0,
+     0,
+     0
+    ],
+    "followDistance": 2,
+    "homeWhenAway": false,
+    "pathBroken": false,
+    "night": false
+   },
+   "steps": [
+    {
+     "input": {
+      "owner": [
+       4,
+       0,
+       0
+      ],
+      "ownerSpeed": 4
+     },
+     "dt": 0.1,
+     "expect": {
+      "act": "move",
+      "pose": "run",
+      "target": [
+       2,
+       0,
+       0
+      ],
+      "speed": 5.5,
+      "reason": "catching_up"
+     }
+    }
+   ]
+  },
+  {
+   "name": "run speed scales with a fast owner",
+   "op": "follow.run",
+   "seed": 1,
+   "base": {
+    "mode": "follow",
+    "pet": [
+     0,
+     0,
+     0
+    ],
+    "owner": [
+     0,
+     0,
+     0
+    ],
+    "ownerForward": [
+     0,
+     0,
+     1
+    ],
+    "ownerSpeed": 0,
+    "ownerInVehicle": false,
+    "hasHome": false,
+    "home": [
+     0,
+     0,
+     0
+    ],
+    "hasStay": false,
+    "stay": [
+     0,
+     0,
+     0
+    ],
+    "followDistance": 2,
+    "homeWhenAway": false,
+    "pathBroken": false,
+    "night": false
+   },
+   "steps": [
+    {
+     "input": {
+      "owner": [
+       4,
+       0,
+       0
+      ],
+      "ownerSpeed": 6
+     },
+     "dt": 0.1,
+     "expect": {
+      "act": "move",
+      "pose": "run",
+      "target": [
+       2,
+       0,
+       0
+      ],
+      "speed": 6.9,
+      "reason": "catching_up"
+     }
+    }
+   ]
+  },
+  {
+   "name": "run speed is capped",
+   "op": "follow.run",
+   "seed": 1,
+   "base": {
+    "mode": "follow",
+    "pet": [
+     0,
+     0,
+     0
+    ],
+    "owner": [
+     0,
+     0,
+     0
+    ],
+    "ownerForward": [
+     0,
+     0,
+     1
+    ],
+    "ownerSpeed": 0,
+    "ownerInVehicle": false,
+    "hasHome": false,
+    "home": [
+     0,
+     0,
+     0
+    ],
+    "hasStay": false,
+    "stay": [
+     0,
+     0,
+     0
+    ],
+    "followDistance": 2,
+    "homeWhenAway": false,
+    "pathBroken": false,
+    "night": false
+   },
+   "steps": [
+    {
+     "input": {
+      "owner": [
+       4,
+       0,
+       0
+      ],
+      "ownerSpeed": 10
+     },
+     "dt": 0.1,
+     "expect": {
+      "act": "move",
+      "pose": "run",
+      "target": [
+       2,
+       0,
+       0
+      ],
+      "speed": 9,
+      "reason": "catching_up"
+     }
+    }
+   ]
+  },
+  {
+   "name": "follow distance has a floor",
+   "op": "follow.run",
+   "seed": 1,
+   "base": {
+    "mode": "follow",
+    "pet": [
+     0,
+     0,
+     0
+    ],
+    "owner": [
+     0,
+     0,
+     0
+    ],
+    "ownerForward": [
+     0,
+     0,
+     1
+    ],
+    "ownerSpeed": 0,
+    "ownerInVehicle": false,
+    "hasHome": false,
+    "home": [
+     0,
+     0,
+     0
+    ],
+    "hasStay": false,
+    "stay": [
+     0,
+     0,
+     0
+    ],
+    "followDistance": 2,
+    "homeWhenAway": false,
+    "pathBroken": false,
+    "night": false
+   },
+   "steps": [
+    {
+     "input": {
+      "owner": [
+       3,
+       0,
+       0
+      ],
+      "followDistance": 0
+     },
+     "dt": 0.1,
+     "expect": {
+      "act": "move",
+      "pose": "walk",
+      "target": [
+       2.5,
+       0,
+       0
+      ],
+      "speed": 1.8,
+      "reason": "following"
+     }
+    }
+   ]
+  },
+  {
+   "name": "sits then lies down by a still owner",
+   "op": "follow.run",
+   "seed": 1,
+   "base": {
+    "mode": "follow",
+    "pet": [
+     0,
+     0,
+     0
+    ],
+    "owner": [
+     0,
+     0,
+     0
+    ],
+    "ownerForward": [
+     0,
+     0,
+     1
+    ],
+    "ownerSpeed": 0,
+    "ownerInVehicle": false,
+    "hasHome": false,
+    "home": [
+     0,
+     0,
+     0
+    ],
+    "hasStay": false,
+    "stay": [
+     0,
+     0,
+     0
+    ],
+    "followDistance": 2,
+    "homeWhenAway": false,
+    "pathBroken": false,
+    "night": false
+   },
+   "steps": [
+    {
+     "input": {
+      "owner": [
+       1,
+       0,
+       0
+      ]
+     },
+     "dt": 1,
+     "repeat": 2,
+     "expect": {
+      "act": "hold",
+      "pose": "stand",
+      "speed": 0,
+      "reason": "by_owner"
+     }
+    },
+    {
+     "input": {
+      "owner": [
+       1,
+       0,
+       0
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "sit",
+      "speed": 0,
+      "reason": "by_owner"
+     }
+    },
+    {
+     "input": {
+      "owner": [
+       1,
+       0,
+       0
+      ]
+     },
+     "dt": 1,
+     "repeat": 11,
+     "expect": {
+      "act": "hold",
+      "pose": "sit",
+      "speed": 0,
+      "reason": "by_owner"
+     }
+    },
+    {
+     "input": {
+      "owner": [
+       1,
+       0,
+       0
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "speed": 0,
+      "reason": "by_owner"
+     }
+    },
+    {
+     "input": {
+      "owner": [
+       1,
+       0,
+       0
+      ],
+      "ownerSpeed": 1
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "stand",
+      "speed": 0,
+      "reason": "by_owner"
+     }
+    }
+   ]
+  },
+  {
+   "name": "too far behind: appears behind the owner",
+   "op": "follow.run",
+   "seed": 1,
+   "base": {
+    "mode": "follow",
+    "pet": [
+     0,
+     0,
+     0
+    ],
+    "owner": [
+     0,
+     0,
+     0
+    ],
+    "ownerForward": [
+     0,
+     0,
+     1
+    ],
+    "ownerSpeed": 0,
+    "ownerInVehicle": false,
+    "hasHome": false,
+    "home": [
+     0,
+     0,
+     0
+    ],
+    "hasStay": false,
+    "stay": [
+     0,
+     0,
+     0
+    ],
+    "followDistance": 2,
+    "homeWhenAway": false,
+    "pathBroken": false,
+    "night": false
+   },
+   "steps": [
+    {
+     "input": {
+      "owner": [
+       50,
+       0,
+       0
+      ]
+     },
+     "dt": 0.1,
+     "expect": {
+      "act": "teleport",
+      "pose": "stand",
+      "target": [
+       50,
+       0,
+       -2.5
+      ],
+      "speed": 0,
+      "reason": "too_far"
+     }
+    }
+   ]
+  },
+  {
+   "name": "too far counts height",
+   "op": "follow.run",
+   "seed": 1,
+   "base": {
+    "mode": "follow",
+    "pet": [
+     0,
+     0,
+     0
+    ],
+    "owner": [
+     0,
+     0,
+     0
+    ],
+    "ownerForward": [
+     0,
+     0,
+     1
+    ],
+    "ownerSpeed": 0,
+    "ownerInVehicle": false,
+    "hasHome": false,
+    "home": [
+     0,
+     0,
+     0
+    ],
+    "hasStay": false,
+    "stay": [
+     0,
+     0,
+     0
+    ],
+    "followDistance": 2,
+    "homeWhenAway": false,
+    "pathBroken": false,
+    "night": false
+   },
+   "steps": [
+    {
+     "input": {
+      "owner": [
+       0,
+       46,
+       0
+      ]
+     },
+     "dt": 0.1,
+     "expect": {
+      "act": "teleport",
+      "pose": "stand",
+      "target": [
+       0,
+       46,
+       -2.5
+      ],
+      "speed": 0,
+      "reason": "too_far"
+     }
+    }
+   ]
+  },
+  {
+   "name": "behind uses the owner's facing",
+   "op": "follow.run",
+   "seed": 1,
+   "base": {
+    "mode": "follow",
+    "pet": [
+     0,
+     0,
+     0
+    ],
+    "owner": [
+     0,
+     0,
+     0
+    ],
+    "ownerForward": [
+     0,
+     0,
+     1
+    ],
+    "ownerSpeed": 0,
+    "ownerInVehicle": false,
+    "hasHome": false,
+    "home": [
+     0,
+     0,
+     0
+    ],
+    "hasStay": false,
+    "stay": [
+     0,
+     0,
+     0
+    ],
+    "followDistance": 2,
+    "homeWhenAway": false,
+    "pathBroken": false,
+    "night": false
+   },
+   "steps": [
+    {
+     "input": {
+      "owner": [
+       50,
+       0,
+       0
+      ],
+      "ownerForward": [
+       3,
+       0,
+       0
+      ]
+     },
+     "dt": 0.1,
+     "expect": {
+      "act": "teleport",
+      "pose": "stand",
+      "target": [
+       47.5,
+       0,
+       0
+      ],
+      "speed": 0,
+      "reason": "too_far"
+     }
+    }
+   ]
+  },
+  {
+   "name": "no facing: behind is -Z",
+   "op": "follow.run",
+   "seed": 1,
+   "base": {
+    "mode": "follow",
+    "pet": [
+     0,
+     0,
+     0
+    ],
+    "owner": [
+     0,
+     0,
+     0
+    ],
+    "ownerForward": [
+     0,
+     0,
+     1
+    ],
+    "ownerSpeed": 0,
+    "ownerInVehicle": false,
+    "hasHome": false,
+    "home": [
+     0,
+     0,
+     0
+    ],
+    "hasStay": false,
+    "stay": [
+     0,
+     0,
+     0
+    ],
+    "followDistance": 2,
+    "homeWhenAway": false,
+    "pathBroken": false,
+    "night": false
+   },
+   "steps": [
+    {
+     "input": {
+      "owner": [
+       50,
+       0,
+       0
+      ],
+      "ownerForward": [
+       0,
+       0,
+       0
+      ]
+     },
+     "dt": 0.1,
+     "expect": {
+      "act": "teleport",
+      "pose": "stand",
+      "target": [
+       50,
+       0,
+       -2.5
+      ],
+      "speed": 0,
+      "reason": "too_far"
+     }
+    }
+   ]
+  },
+  {
+   "name": "a broken path for over three seconds teleports",
+   "op": "follow.run",
+   "seed": 1,
+   "base": {
+    "mode": "follow",
+    "pet": [
+     0,
+     0,
+     0
+    ],
+    "owner": [
+     0,
+     0,
+     0
+    ],
+    "ownerForward": [
+     0,
+     0,
+     1
+    ],
+    "ownerSpeed": 0,
+    "ownerInVehicle": false,
+    "hasHome": false,
+    "home": [
+     0,
+     0,
+     0
+    ],
+    "hasStay": false,
+    "stay": [
+     0,
+     0,
+     0
+    ],
+    "followDistance": 2,
+    "homeWhenAway": false,
+    "pathBroken": false,
+    "night": false
+   },
+   "steps": [
+    {
+     "input": {
+      "owner": [
+       6,
+       0,
+       0
+      ],
+      "pathBroken": true
+     },
+     "dt": 1,
+     "repeat": 3,
+     "expect": {
+      "act": "move",
+      "pose": "walk",
+      "target": [
+       4,
+       0,
+       0
+      ],
+      "speed": 1.8,
+      "reason": "following"
+     }
+    },
+    {
+     "input": {
+      "owner": [
+       6,
+       0,
+       0
+      ],
+      "pathBroken": true
+     },
+     "dt": 1,
+     "expect": {
+      "act": "teleport",
+      "pose": "stand",
+      "target": [
+       6,
+       0,
+       -2.5
+      ],
+      "speed": 0,
+      "reason": "no_path"
+     }
+    },
+    {
+     "input": {
+      "owner": [
+       6,
+       0,
+       0
+      ],
+      "pathBroken": true
+     },
+     "dt": 1,
+     "expect": {
+      "act": "move",
+      "pose": "walk",
+      "target": [
+       4,
+       0,
+       0
+      ],
+      "speed": 1.8,
+      "reason": "following"
+     }
+    }
+   ]
+  },
+  {
+   "name": "a broken path close by does not teleport",
+   "op": "follow.run",
+   "seed": 1,
+   "base": {
+    "mode": "follow",
+    "pet": [
+     0,
+     0,
+     0
+    ],
+    "owner": [
+     0,
+     0,
+     0
+    ],
+    "ownerForward": [
+     0,
+     0,
+     1
+    ],
+    "ownerSpeed": 0,
+    "ownerInVehicle": false,
+    "hasHome": false,
+    "home": [
+     0,
+     0,
+     0
+    ],
+    "hasStay": false,
+    "stay": [
+     0,
+     0,
+     0
+    ],
+    "followDistance": 2,
+    "homeWhenAway": false,
+    "pathBroken": false,
+    "night": false
+   },
+   "steps": [
+    {
+     "input": {
+      "owner": [
+       4,
+       0,
+       0
+      ],
+      "pathBroken": true
+     },
+     "dt": 1,
+     "repeat": 6,
+     "expect": {
+      "act": "move",
+      "pose": "walk",
+      "target": [
+       2,
+       0,
+       0
+      ],
+      "speed": 1.8,
+      "reason": "following"
+     }
+    }
+   ]
+  },
+  {
+   "name": "waits while the owner drives, catches up after",
+   "op": "follow.run",
+   "seed": 1,
+   "base": {
+    "mode": "follow",
+    "pet": [
+     0,
+     0,
+     0
+    ],
+    "owner": [
+     0,
+     0,
+     0
+    ],
+    "ownerForward": [
+     0,
+     0,
+     1
+    ],
+    "ownerSpeed": 0,
+    "ownerInVehicle": false,
+    "hasHome": false,
+    "home": [
+     0,
+     0,
+     0
+    ],
+    "hasStay": false,
+    "stay": [
+     0,
+     0,
+     0
+    ],
+    "followDistance": 2,
+    "homeWhenAway": false,
+    "pathBroken": false,
+    "night": false
+   },
+   "steps": [
+    {
+     "input": {
+      "owner": [
+       3,
+       0,
+       0
+      ],
+      "ownerInVehicle": true
+     },
+     "dt": 0.1,
+     "expect": {
+      "act": "hold",
+      "pose": "sit",
+      "speed": 0,
+      "reason": "owner_in_vehicle",
+      "target": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "input": {
+      "owner": [
+       80,
+       0,
+       0
+      ],
+      "ownerInVehicle": true
+     },
+     "dt": 0.1,
+     "expect": {
+      "act": "hold",
+      "pose": "sit",
+      "speed": 0,
+      "reason": "owner_in_vehicle"
+     }
+    },
+    {
+     "input": {
+      "owner": [
+       20,
+       0,
+       0
+      ],
+      "ownerSpeed": 1
+     },
+     "dt": 0.1,
+     "expect": {
+      "act": "teleport",
+      "pose": "stand",
+      "target": [
+       20,
+       0,
+       -2.5
+      ],
+      "speed": 0,
+      "reason": "owner_left_vehicle"
+     }
+    }
+   ]
+  },
+  {
+   "name": "owner gets out nearby: just follows",
+   "op": "follow.run",
+   "seed": 1,
+   "base": {
+    "mode": "follow",
+    "pet": [
+     0,
+     0,
+     0
+    ],
+    "owner": [
+     0,
+     0,
+     0
+    ],
+    "ownerForward": [
+     0,
+     0,
+     1
+    ],
+    "ownerSpeed": 0,
+    "ownerInVehicle": false,
+    "hasHome": false,
+    "home": [
+     0,
+     0,
+     0
+    ],
+    "hasStay": false,
+    "stay": [
+     0,
+     0,
+     0
+    ],
+    "followDistance": 2,
+    "homeWhenAway": false,
+    "pathBroken": false,
+    "night": false
+   },
+   "steps": [
+    {
+     "input": {
+      "owner": [
+       3,
+       0,
+       0
+      ],
+      "ownerInVehicle": true
+     },
+     "dt": 0.1,
+     "expect": {
+      "act": "hold",
+      "pose": "sit",
+      "speed": 0,
+      "reason": "owner_in_vehicle"
+     }
+    },
+    {
+     "input": {
+      "owner": [
+       5,
+       0,
+       0
+      ]
+     },
+     "dt": 0.1,
+     "expect": {
+      "act": "move",
+      "pose": "walk",
+      "target": [
+       3,
+       0,
+       0
+      ],
+      "speed": 1.8,
+      "reason": "following"
+     }
+    }
+   ]
+  },
+  {
+   "name": "owner drives off with pets-home-when-away: goes home and potters",
+   "op": "follow.run",
+   "seed": 3,
+   "base": {
+    "mode": "follow",
+    "pet": [
+     0,
+     0,
+     0
+    ],
+    "owner": [
+     0,
+     0,
+     0
+    ],
+    "ownerForward": [
+     0,
+     0,
+     1
+    ],
+    "ownerSpeed": 0,
+    "ownerInVehicle": false,
+    "hasHome": true,
+    "home": [
+     100,
+     0,
+     0
+    ],
+    "hasStay": false,
+    "stay": [
+     0,
+     0,
+     0
+    ],
+    "followDistance": 2,
+    "homeWhenAway": true,
+    "pathBroken": false,
+    "night": false
+   },
+   "steps": [
+    {
+     "input": {
+      "ownerInVehicle": true
+     },
+     "dt": 0.1,
+     "expect": {
+      "act": "teleport",
+      "pose": "stand",
+      "target": [
+       100,
+       0,
+       0
+      ],
+      "speed": 0,
+      "reason": "home_teleport",
+      "awayAtHome": true
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       100,
+       0,
+       0
+      ],
+      "owner": [
+       50,
+       0,
+       0
+      ],
+      "ownerInVehicle": true
+     },
+     "dt": 0.1,
+     "expect": {
+      "act": "move",
+      "pose": "walk",
+      "target": [
+       99.7852567832024,
+       0.0,
+       -1.1345037846743702
+      ],
+      "speed": 1.1,
+      "reason": "wandering",
+      "targetWithin": {
+       "centre": [
+        100,
+        0,
+        0
+       ],
+       "min": 1,
+       "max": 5
+      },
+      "awayAtHome": true
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       100,
+       0,
+       0
+      ],
+      "owner": [
+       140,
+       0,
+       0
+      ]
+     },
+     "dt": 0.1,
+     "expect": {
+      "act": "move",
+      "reason": "wandering",
+      "awayAtHome": true
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       100,
+       0,
+       0
+      ],
+      "owner": [
+       110,
+       0,
+       0
+      ]
+     },
+     "dt": 0.1,
+     "expect": {
+      "act": "move",
+      "pose": "run",
+      "target": [
+       108,
+       0,
+       0
+      ],
+      "speed": 5.5,
+      "reason": "catching_up",
+      "awayAtHome": false
+     }
+    }
+   ]
+  },
+  {
+   "name": "recall brings a pet home-when-away back",
+   "op": "follow.run",
+   "seed": 1,
+   "base": {
+    "mode": "follow",
+    "pet": [
+     0,
+     0,
+     0
+    ],
+    "owner": [
+     0,
+     0,
+     0
+    ],
+    "ownerForward": [
+     0,
+     0,
+     1
+    ],
+    "ownerSpeed": 0,
+    "ownerInVehicle": false,
+    "hasHome": true,
+    "home": [
+     100,
+     0,
+     0
+    ],
+    "hasStay": false,
+    "stay": [
+     0,
+     0,
+     0
+    ],
+    "followDistance": 2,
+    "homeWhenAway": true,
+    "pathBroken": false,
+    "night": false
+   },
+   "steps": [
+    {
+     "input": {
+      "ownerInVehicle": true
+     },
+     "dt": 0.1,
+     "expect": {
+      "act": "teleport",
+      "awayAtHome": true
+     }
+    },
+    {
+     "do": "recall"
+    },
+    {
+     "input": {
+      "pet": [
+       100,
+       0,
+       0
+      ],
+      "owner": [
+       0,
+       0,
+       0
+      ]
+     },
+     "dt": 0.1,
+     "expect": {
+      "act": "teleport",
+      "pose": "stand",
+      "target": [
+       0,
+       0,
+       -2.5
+      ],
+      "speed": 0,
+      "reason": "too_far",
+      "awayAtHome": false
+     }
+    }
+   ]
+  },
+  {
+   "name": "without a home a driving owner just leaves it sitting",
+   "op": "follow.run",
+   "seed": 1,
+   "base": {
+    "mode": "follow",
+    "pet": [
+     0,
+     0,
+     0
+    ],
+    "owner": [
+     0,
+     0,
+     0
+    ],
+    "ownerForward": [
+     0,
+     0,
+     1
+    ],
+    "ownerSpeed": 0,
+    "ownerInVehicle": false,
+    "hasHome": false,
+    "home": [
+     0,
+     0,
+     0
+    ],
+    "hasStay": false,
+    "stay": [
+     0,
+     0,
+     0
+    ],
+    "followDistance": 2,
+    "homeWhenAway": true,
+    "pathBroken": false,
+    "night": false
+   },
+   "steps": [
+    {
+     "input": {
+      "ownerInVehicle": true,
+      "hasHome": false
+     },
+     "dt": 0.1,
+     "expect": {
+      "act": "hold",
+      "pose": "sit",
+      "speed": 0,
+      "reason": "owner_in_vehicle",
+      "awayAtHome": false
+     }
+    }
+   ]
+  },
+  {
+   "name": "stay: sits, then lies after twenty seconds",
+   "op": "follow.run",
+   "seed": 1,
+   "base": {
+    "mode": "stay",
+    "pet": [
+     0,
+     0,
+     0
+    ],
+    "owner": [
+     0,
+     0,
+     0
+    ],
+    "ownerForward": [
+     0,
+     0,
+     1
+    ],
+    "ownerSpeed": 0,
+    "ownerInVehicle": false,
+    "hasHome": false,
+    "home": [
+     0,
+     0,
+     0
+    ],
+    "hasStay": true,
+    "stay": [
+     0,
+     0,
+     0
+    ],
+    "followDistance": 2,
+    "homeWhenAway": false,
+    "pathBroken": false,
+    "night": false
+   },
+   "steps": [
+    {
+     "input": {},
+     "dt": 1,
+     "repeat": 20,
+     "expect": {
+      "act": "hold",
+      "pose": "sit",
+      "speed": 0,
+      "reason": "staying",
+      "target": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "input": {},
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "speed": 0,
+      "reason": "staying"
+     }
+    }
+   ]
+  },
+  {
+   "name": "stay: walks back from a little way off",
+   "op": "follow.run",
+   "seed": 1,
+   "base": {
+    "mode": "stay",
+    "pet": [
+     0,
+     0,
+     0
+    ],
+    "owner": [
+     0,
+     0,
+     0
+    ],
+    "ownerForward": [
+     0,
+     0,
+     1
+    ],
+    "ownerSpeed": 0,
+    "ownerInVehicle": false,
+    "hasHome": false,
+    "home": [
+     0,
+     0,
+     0
+    ],
+    "hasStay": true,
+    "stay": [
+     0,
+     0,
+     0
+    ],
+    "followDistance": 2,
+    "homeWhenAway": false,
+    "pathBroken": false,
+    "night": false
+   },
+   "steps": [
+    {
+     "input": {
+      "pet": [
+       3,
+       0,
+       0
+      ]
+     },
+     "dt": 0.1,
+     "expect": {
+      "act": "move",
+      "pose": "walk",
+      "target": [
+       0,
+       0,
+       0
+      ],
+      "speed": 1.8,
+      "reason": "stay_walk"
+     }
+    }
+   ]
+  },
+  {
+   "name": "stay: runs to a spot it was sent to",
+   "op": "follow.run",
+   "seed": 1,
+   "base": {
+    "mode": "stay",
+    "pet": [
+     0,
+     0,
+     0
+    ],
+    "owner": [
+     0,
+     0,
+     0
+    ],
+    "ownerForward": [
+     0,
+     0,
+     1
+    ],
+    "ownerSpeed": 0,
+    "ownerInVehicle": false,
+    "hasHome": false,
+    "home": [
+     0,
+     0,
+     0
+    ],
+    "hasStay": true,
+    "stay": [
+     0,
+     0,
+     0
+    ],
+    "followDistance": 2,
+    "homeWhenAway": false,
+    "pathBroken": false,
+    "night": false
+   },
+   "steps": [
+    {
+     "input": {
+      "pet": [
+       10,
+       0,
+       0
+      ]
+     },
+     "dt": 0.1,
+     "expect": {
+      "act": "move",
+      "pose": "run",
+      "target": [
+       0,
+       0,
+       0
+      ],
+      "speed": 5.5,
+      "reason": "stay_run"
+     }
+    }
+   ]
+  },
+  {
+   "name": "stay: teleports back from far away",
+   "op": "follow.run",
+   "seed": 1,
+   "base": {
+    "mode": "stay",
+    "pet": [
+     0,
+     0,
+     0
+    ],
+    "owner": [
+     0,
+     0,
+     0
+    ],
+    "ownerForward": [
+     0,
+     0,
+     1
+    ],
+    "ownerSpeed": 0,
+    "ownerInVehicle": false,
+    "hasHome": false,
+    "home": [
+     0,
+     0,
+     0
+    ],
+    "hasStay": true,
+    "stay": [
+     0,
+     0,
+     0
+    ],
+    "followDistance": 2,
+    "homeWhenAway": false,
+    "pathBroken": false,
+    "night": false
+   },
+   "steps": [
+    {
+     "input": {
+      "pet": [
+       41,
+       0,
+       0
+      ]
+     },
+     "dt": 0.1,
+     "expect": {
+      "act": "teleport",
+      "pose": "stand",
+      "target": [
+       0,
+       0,
+       0
+      ],
+      "speed": 0,
+      "reason": "stay_teleport"
+     }
+    }
+   ]
+  },
+  {
+   "name": "stay: teleports back when the path stays broken",
+   "op": "follow.run",
+   "seed": 1,
+   "base": {
+    "mode": "stay",
+    "pet": [
+     0,
+     0,
+     0
+    ],
+    "owner": [
+     0,
+     0,
+     0
+    ],
+    "ownerForward": [
+     0,
+     0,
+     1
+    ],
+    "ownerSpeed": 0,
+    "ownerInVehicle": false,
+    "hasHome": false,
+    "home": [
+     0,
+     0,
+     0
+    ],
+    "hasStay": true,
+    "stay": [
+     0,
+     0,
+     0
+    ],
+    "followDistance": 2,
+    "homeWhenAway": false,
+    "pathBroken": false,
+    "night": false
+   },
+   "steps": [
+    {
+     "input": {
+      "pet": [
+       4,
+       0,
+       0
+      ],
+      "pathBroken": true
+     },
+     "dt": 1,
+     "repeat": 3,
+     "expect": {
+      "act": "move",
+      "pose": "walk",
+      "target": [
+       0,
+       0,
+       0
+      ],
+      "speed": 1.8,
+      "reason": "stay_walk"
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       4,
+       0,
+       0
+      ],
+      "pathBroken": true
+     },
+     "dt": 1,
+     "expect": {
+      "act": "teleport",
+      "pose": "stand",
+      "target": [
+       0,
+       0,
+       0
+      ],
+      "speed": 0,
+      "reason": "stay_teleport"
+     }
+    }
+   ]
+  },
+  {
+   "name": "stay: being moved resets the lie-down timer",
+   "op": "follow.run",
+   "seed": 1,
+   "base": {
+    "mode": "stay",
+    "pet": [
+     0,
+     0,
+     0
+    ],
+    "owner": [
+     0,
+     0,
+     0
+    ],
+    "ownerForward": [
+     0,
+     0,
+     1
+    ],
+    "ownerSpeed": 0,
+    "ownerInVehicle": false,
+    "hasHome": false,
+    "home": [
+     0,
+     0,
+     0
+    ],
+    "hasStay": true,
+    "stay": [
+     0,
+     0,
+     0
+    ],
+    "followDistance": 2,
+    "homeWhenAway": false,
+    "pathBroken": false,
+    "night": false
+   },
+   "steps": [
+    {
+     "input": {},
+     "dt": 1,
+     "repeat": 15,
+     "expect": {
+      "act": "hold",
+      "pose": "sit",
+      "speed": 0,
+      "reason": "staying"
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       2,
+       0,
+       0
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "move"
+     }
+    },
+    {
+     "input": {},
+     "dt": 1,
+     "repeat": 10,
+     "expect": {
+      "act": "hold",
+      "pose": "sit",
+      "speed": 0,
+      "reason": "staying"
+     }
+    }
+   ]
+  },
+  {
+   "name": "stay without a spot holds where it is",
+   "op": "follow.run",
+   "seed": 1,
+   "base": {
+    "mode": "stay",
+    "pet": [
+     0,
+     0,
+     0
+    ],
+    "owner": [
+     0,
+     0,
+     0
+    ],
+    "ownerForward": [
+     0,
+     0,
+     1
+    ],
+    "ownerSpeed": 0,
+    "ownerInVehicle": false,
+    "hasHome": false,
+    "home": [
+     0,
+     0,
+     0
+    ],
+    "hasStay": false,
+    "stay": [
+     0,
+     0,
+     0
+    ],
+    "followDistance": 2,
+    "homeWhenAway": false,
+    "pathBroken": false,
+    "night": false
+   },
+   "steps": [
+    {
+     "input": {
+      "pet": [
+       7,
+       0,
+       0
+      ]
+     },
+     "dt": 0.1,
+     "expect": {
+      "act": "hold",
+      "pose": "sit",
+      "speed": 0,
+      "reason": "staying",
+      "target": [
+       7,
+       0,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "home without a home acts like stay",
+   "op": "follow.run",
+   "seed": 1,
+   "base": {
+    "mode": "home",
+    "pet": [
+     0,
+     0,
+     0
+    ],
+    "owner": [
+     0,
+     0,
+     0
+    ],
+    "ownerForward": [
+     0,
+     0,
+     1
+    ],
+    "ownerSpeed": 0,
+    "ownerInVehicle": false,
+    "hasHome": false,
+    "home": [
+     0,
+     0,
+     0
+    ],
+    "hasStay": true,
+    "stay": [
+     0,
+     0,
+     0
+    ],
+    "followDistance": 2,
+    "homeWhenAway": false,
+    "pathBroken": false,
+    "night": false
+   },
+   "steps": [
+    {
+     "input": {
+      "pet": [
+       3,
+       0,
+       0
+      ]
+     },
+     "dt": 0.1,
+     "expect": {
+      "act": "move",
+      "pose": "walk",
+      "target": [
+       0,
+       0,
+       0
+      ],
+      "speed": 1.8,
+      "reason": "stay_walk"
+     }
+    }
+   ]
+  },
+  {
+   "name": "home: teleports home from far away",
+   "op": "follow.run",
+   "seed": 1,
+   "base": {
+    "mode": "home",
+    "pet": [
+     0,
+     0,
+     0
+    ],
+    "owner": [
+     0,
+     0,
+     0
+    ],
+    "ownerForward": [
+     0,
+     0,
+     1
+    ],
+    "ownerSpeed": 0,
+    "ownerInVehicle": false,
+    "hasHome": true,
+    "home": [
+     10,
+     0,
+     10
+    ],
+    "hasStay": false,
+    "stay": [
+     0,
+     0,
+     0
+    ],
+    "followDistance": 2,
+    "homeWhenAway": false,
+    "pathBroken": false,
+    "night": false
+   },
+   "steps": [
+    {
+     "input": {
+      "pet": [
+       50,
+       0,
+       10
+      ]
+     },
+     "dt": 0.1,
+     "expect": {
+      "act": "teleport",
+      "pose": "stand",
+      "target": [
+       10,
+       0,
+       10
+      ],
+      "speed": 0,
+      "reason": "home_teleport"
+     }
+    }
+   ]
+  },
+  {
+   "name": "home: wanders, rests and naps within its radius (seed 7)",
+   "op": "follow.run",
+   "seed": 7,
+   "base": {
+    "mode": "home",
+    "pet": [
+     0,
+     0,
+     0
+    ],
+    "owner": [
+     60,
+     0,
+     60
+    ],
+    "ownerForward": [
+     0,
+     0,
+     1
+    ],
+    "ownerSpeed": 0,
+    "ownerInVehicle": false,
+    "hasHome": true,
+    "home": [
+     10,
+     0,
+     10
+    ],
+    "hasStay": false,
+    "stay": [
+     0,
+     0,
+     0
+    ],
+    "followDistance": 2,
+    "homeWhenAway": false,
+    "pathBroken": false,
+    "night": false
+   },
+   "steps": [
+    {
+     "input": {
+      "pet": [
+       10,
+       0,
+       10
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "move",
+      "pose": "walk",
+      "reason": "wandering",
+      "speed": 1.1,
+      "target": [
+       11.244460040837545,
+       0.0,
+       10.091686848905297
+      ],
+      "targetWithin": {
+       "centre": [
+        10,
+        0,
+        10
+       ],
+       "min": 1,
+       "max": 5
+      }
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       11.244460040837545,
+       0.0,
+       10.091686848905297
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "sit",
+      "reason": "resting",
+      "speed": 0.0,
+      "target": [
+       11.244460040837545,
+       0.0,
+       10.091686848905297
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       11.244460040837545,
+       0.0,
+       10.091686848905297
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "sit",
+      "reason": "resting",
+      "speed": 0.0,
+      "target": [
+       11.244460040837545,
+       0.0,
+       10.091686848905297
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       11.244460040837545,
+       0.0,
+       10.091686848905297
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "sit",
+      "reason": "resting",
+      "speed": 0.0,
+      "target": [
+       11.244460040837545,
+       0.0,
+       10.091686848905297
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       11.244460040837545,
+       0.0,
+       10.091686848905297
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "sit",
+      "reason": "resting",
+      "speed": 0.0,
+      "target": [
+       11.244460040837545,
+       0.0,
+       10.091686848905297
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       11.244460040837545,
+       0.0,
+       10.091686848905297
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "sit",
+      "reason": "resting",
+      "speed": 0.0,
+      "target": [
+       11.244460040837545,
+       0.0,
+       10.091686848905297
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       11.244460040837545,
+       0.0,
+       10.091686848905297
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "sit",
+      "reason": "resting",
+      "speed": 0.0,
+      "target": [
+       11.244460040837545,
+       0.0,
+       10.091686848905297
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       11.244460040837545,
+       0.0,
+       10.091686848905297
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "sit",
+      "reason": "resting",
+      "speed": 0.0,
+      "target": [
+       11.244460040837545,
+       0.0,
+       10.091686848905297
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       11.244460040837545,
+       0.0,
+       10.091686848905297
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "sit",
+      "reason": "resting",
+      "speed": 0.0,
+      "target": [
+       11.244460040837545,
+       0.0,
+       10.091686848905297
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       11.244460040837545,
+       0.0,
+       10.091686848905297
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "sit",
+      "reason": "resting",
+      "speed": 0.0,
+      "target": [
+       11.244460040837545,
+       0.0,
+       10.091686848905297
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       11.244460040837545,
+       0.0,
+       10.091686848905297
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "sit",
+      "reason": "resting",
+      "speed": 0.0,
+      "target": [
+       11.244460040837545,
+       0.0,
+       10.091686848905297
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       11.244460040837545,
+       0.0,
+       10.091686848905297
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "sit",
+      "reason": "resting",
+      "speed": 0.0,
+      "target": [
+       11.244460040837545,
+       0.0,
+       10.091686848905297
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       11.244460040837545,
+       0.0,
+       10.091686848905297
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "sit",
+      "reason": "resting",
+      "speed": 0.0,
+      "target": [
+       11.244460040837545,
+       0.0,
+       10.091686848905297
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       11.244460040837545,
+       0.0,
+       10.091686848905297
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "move",
+      "pose": "walk",
+      "reason": "wandering",
+      "speed": 1.1,
+      "target": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ],
+      "targetWithin": {
+       "centre": [
+        10,
+        0,
+        10
+       ],
+       "min": 1,
+       "max": 5
+      }
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "sit",
+      "reason": "resting",
+      "speed": 0.0,
+      "target": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "speed": 0.0,
+      "target": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "speed": 0.0,
+      "target": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "speed": 0.0,
+      "target": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "speed": 0.0,
+      "target": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "speed": 0.0,
+      "target": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "speed": 0.0,
+      "target": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "speed": 0.0,
+      "target": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "speed": 0.0,
+      "target": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "speed": 0.0,
+      "target": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "speed": 0.0,
+      "target": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "speed": 0.0,
+      "target": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "speed": 0.0,
+      "target": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "speed": 0.0,
+      "target": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "speed": 0.0,
+      "target": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "speed": 0.0,
+      "target": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "speed": 0.0,
+      "target": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "speed": 0.0,
+      "target": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "speed": 0.0,
+      "target": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "speed": 0.0,
+      "target": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "speed": 0.0,
+      "target": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "speed": 0.0,
+      "target": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "speed": 0.0,
+      "target": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "speed": 0.0,
+      "target": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "speed": 0.0,
+      "target": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "speed": 0.0,
+      "target": [
+       7.401680697522112,
+       0.0,
+       9.647756137788768
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "home at night naps more (seed 11)",
+   "op": "follow.run",
+   "seed": 11,
+   "base": {
+    "mode": "home",
+    "pet": [
+     0,
+     0,
+     0
+    ],
+    "owner": [
+     60,
+     0,
+     60
+    ],
+    "ownerForward": [
+     0,
+     0,
+     1
+    ],
+    "ownerSpeed": 0,
+    "ownerInVehicle": false,
+    "hasHome": true,
+    "home": [
+     10,
+     0,
+     10
+    ],
+    "hasStay": false,
+    "stay": [
+     0,
+     0,
+     0
+    ],
+    "followDistance": 2,
+    "homeWhenAway": false,
+    "pathBroken": false,
+    "night": true
+   },
+   "steps": [
+    {
+     "input": {
+      "pet": [
+       10,
+       0,
+       10
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "move",
+      "pose": "walk",
+      "reason": "wandering",
+      "target": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "sit",
+      "reason": "resting",
+      "target": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "target": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "target": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "target": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "target": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "target": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "target": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "target": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "target": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "target": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "target": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "target": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "target": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "target": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "target": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "target": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "target": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "target": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "target": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "target": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "target": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "target": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "target": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "target": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "target": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "target": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "target": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "target": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "target": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "target": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "target": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "target": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "target": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "target": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "target": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "target": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "target": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "target": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     },
+     "dt": 1,
+     "expect": {
+      "act": "hold",
+      "pose": "lie",
+      "reason": "napping",
+      "target": [
+       6.888478709812713,
+       0.0,
+       9.773069049712221
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "wander roams round where it was let loose, never teleports",
+   "op": "follow.run",
+   "seed": 1,
+   "base": {
+    "mode": "wander",
+    "pet": [
+     0,
+     0,
+     0
+    ],
+    "owner": [
+     500,
+     0,
+     500
+    ],
+    "ownerForward": [
+     0,
+     0,
+     1
+    ],
+    "ownerSpeed": 0,
+    "ownerInVehicle": false,
+    "hasHome": false,
+    "home": [
+     0,
+     0,
+     0
+    ],
+    "hasStay": false,
+    "stay": [
+     0,
+     0,
+     0
+    ],
+    "followDistance": 2,
+    "homeWhenAway": false,
+    "pathBroken": false,
+    "night": false
+   },
+   "steps": [
+    {
+     "input": {
+      "pet": [
+       5,
+       0,
+       5
+      ]
+     },
+     "dt": 0.1,
+     "expect": {
+      "act": "move",
+      "pose": "walk",
+      "reason": "wandering",
+      "speed": 1.1,
+      "targetWithin": {
+       "centre": [
+        5,
+        0,
+        5
+       ],
+       "min": 1,
+       "max": 12
+      }
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       200,
+       0,
+       5
+      ]
+     },
+     "dt": 0.1,
+     "expect": {
+      "act": "move",
+      "reason": "wandering",
+      "targetWithin": {
+       "centre": [
+        5,
+        0,
+        5
+       ],
+       "min": 1,
+       "max": 12
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "wander anchor resets after another mode",
+   "op": "follow.run",
+   "seed": 1,
+   "base": {
+    "mode": "wander",
+    "pet": [
+     0,
+     0,
+     0
+    ],
+    "owner": [
+     500,
+     0,
+     500
+    ],
+    "ownerForward": [
+     0,
+     0,
+     1
+    ],
+    "ownerSpeed": 0,
+    "ownerInVehicle": false,
+    "hasHome": false,
+    "home": [
+     0,
+     0,
+     0
+    ],
+    "hasStay": false,
+    "stay": [
+     0,
+     0,
+     0
+    ],
+    "followDistance": 2,
+    "homeWhenAway": false,
+    "pathBroken": false,
+    "night": false
+   },
+   "steps": [
+    {
+     "input": {
+      "pet": [
+       5,
+       0,
+       5
+      ]
+     },
+     "dt": 0.1,
+     "expect": {
+      "act": "move",
+      "targetWithin": {
+       "centre": [
+        5,
+        0,
+        5
+       ],
+       "min": 1,
+       "max": 12
+      }
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       5,
+       0,
+       5
+      ],
+      "mode": "stay"
+     },
+     "dt": 0.1,
+     "expect": {
+      "act": "hold"
+     }
+    },
+    {
+     "input": {
+      "pet": [
+       100,
+       0,
+       100
+      ],
+      "mode": "wander"
+     },
+     "dt": 0.1,
+     "expect": {
+      "act": "move",
+      "targetWithin": {
+       "centre": [
+        100,
+        0,
+        100
+       ],
+       "min": 1,
+       "max": 12
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "tuned rules: a Minecraft-sized teleport distance",
+   "op": "follow.run",
+   "seed": 1,
+   "base": {
+    "mode": "follow",
+    "pet": [
+     0,
+     0,
+     0
+    ],
+    "owner": [
+     0,
+     0,
+     0
+    ],
+    "ownerForward": [
+     0,
+     0,
+     1
+    ],
+    "ownerSpeed": 0,
+    "ownerInVehicle": false,
+    "hasHome": false,
+    "home": [
+     0,
+     0,
+     0
+    ],
+    "hasStay": false,
+    "stay": [
+     0,
+     0,
+     0
+    ],
+    "followDistance": 3,
+    "homeWhenAway": false,
+    "pathBroken": false,
+    "night": false
+   },
+   "steps": [
+    {
+     "input": {
+      "owner": [
+       20,
+       0,
+       0
+      ]
+     },
+     "dt": 0.05,
+     "expect": {
+      "act": "teleport",
+      "pose": "stand",
+      "target": [
+       20,
+       0,
+       -3.5
+      ],
+      "speed": 0,
+      "reason": "too_far"
+     }
+    }
+   ],
+   "rules": {
+    "teleportDistance": 16
+   }
+  },
+  {
+   "name": "negative dt counts as zero",
+   "op": "follow.run",
+   "seed": 1,
+   "base": {
+    "mode": "follow",
+    "pet": [
+     0,
+     0,
+     0
+    ],
+    "owner": [
+     0,
+     0,
+     0
+    ],
+    "ownerForward": [
+     0,
+     0,
+     1
+    ],
+    "ownerSpeed": 0,
+    "ownerInVehicle": false,
+    "hasHome": false,
+    "home": [
+     0,
+     0,
+     0
+    ],
+    "hasStay": false,
+    "stay": [
+     0,
+     0,
+     0
+    ],
+    "followDistance": 2,
+    "homeWhenAway": false,
+    "pathBroken": false,
+    "night": false
+   },
+   "steps": [
+    {
+     "input": {
+      "owner": [
+       1,
+       0,
+       0
+      ]
+     },
+     "dt": -5,
+     "repeat": 10,
+     "expect": {
+      "act": "hold",
+      "pose": "stand",
+      "speed": 0,
+      "reason": "by_owner"
+     }
+    }
+   ]
+  },
+  {
+   "name": "behind: facing +Z",
+   "op": "follow.behind",
+   "input": {
+    "mode": "follow",
+    "pet": [
+     0,
+     0,
+     0
+    ],
+    "owner": [
+     1,
+     2,
+     3
+    ],
+    "ownerForward": [
+     0,
+     0,
+     1
+    ],
+    "ownerSpeed": 0,
+    "ownerInVehicle": false,
+    "hasHome": false,
+    "home": [
+     0,
+     0,
+     0
+    ],
+    "hasStay": false,
+    "stay": [
+     0,
+     0,
+     0
+    ],
+    "followDistance": 2,
+    "homeWhenAway": false,
+    "pathBroken": false,
+    "night": false
+   },
+   "expect": [
+    1,
+    2,
+    0.5
+   ]
+  },
+  {
+   "name": "behind: facing -X, follow 4",
+   "op": "follow.behind",
+   "input": {
+    "mode": "follow",
+    "pet": [
+     0,
+     0,
+     0
+    ],
+    "owner": [
+     0,
+     0,
+     0
+    ],
+    "ownerForward": [
+     -2,
+     5,
+     0
+    ],
+    "ownerSpeed": 0,
+    "ownerInVehicle": false,
+    "hasHome": false,
+    "home": [
+     0,
+     0,
+     0
+    ],
+    "hasStay": false,
+    "stay": [
+     0,
+     0,
+     0
+    ],
+    "followDistance": 4,
+    "homeWhenAway": false,
+    "pathBroken": false,
+    "night": false
+   },
+   "expect": [
+    4.5,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "behind: no facing",
+   "op": "follow.behind",
+   "input": {
+    "mode": "follow",
+    "pet": [
+     0,
+     0,
+     0
+    ],
+    "owner": [
+     0,
+     0,
+     0
+    ],
+    "ownerForward": [
+     0,
+     1,
+     0
+    ],
+    "ownerSpeed": 0,
+    "ownerInVehicle": false,
+    "hasHome": false,
+    "home": [
+     0,
+     0,
+     0
+    ],
+    "hasStay": false,
+    "stay": [
+     0,
+     0,
+     0
+    ],
+    "followDistance": 2,
+    "homeWhenAway": false,
+    "pathBroken": false,
+    "night": false
+   },
+   "expect": [
+    0,
+    0,
+    -2.5
+   ]
+  }
+ ]
+}

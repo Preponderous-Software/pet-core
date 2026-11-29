@@ -1,0 +1,355 @@
+{
+ "suite": "modes",
+ "spec": "SPEC.md section 3",
+ "cases": [
+  {
+   "name": "parse 'Following' fallback wander",
+   "op": "mode.parse",
+   "text": "Following",
+   "fallback": "wander",
+   "expect": "follow"
+  },
+  {
+   "name": "parse ' STAY ' fallback follow",
+   "op": "mode.parse",
+   "text": " STAY ",
+   "fallback": "follow",
+   "expect": "stay"
+  },
+  {
+   "name": "parse 'staying' fallback follow",
+   "op": "mode.parse",
+   "text": "staying",
+   "fallback": "follow",
+   "expect": "stay"
+  },
+  {
+   "name": "parse 'Wandering' fallback follow",
+   "op": "mode.parse",
+   "text": "Wandering",
+   "fallback": "follow",
+   "expect": "wander"
+  },
+  {
+   "name": "parse 'h' fallback follow",
+   "op": "mode.parse",
+   "text": "h",
+   "fallback": "follow",
+   "expect": "home"
+  },
+  {
+   "name": "parse 'w' fallback stay",
+   "op": "mode.parse",
+   "text": "w",
+   "fallback": "stay",
+   "expect": "wander"
+  },
+  {
+   "name": "parse 'f' fallback home",
+   "op": "mode.parse",
+   "text": "f",
+   "fallback": "home",
+   "expect": "follow"
+  },
+  {
+   "name": "parse 'homing' fallback wander",
+   "op": "mode.parse",
+   "text": "homing",
+   "fallback": "wander",
+   "expect": "wander"
+  },
+  {
+   "name": "parse '' fallback follow",
+   "op": "mode.parse",
+   "text": "",
+   "fallback": "follow",
+   "expect": "follow"
+  },
+  {
+   "name": "parse None fallback stay",
+   "op": "mode.parse",
+   "text": null,
+   "fallback": "stay",
+   "expect": "stay"
+  },
+  {
+   "name": "parse 'sit' fallback stay",
+   "op": "mode.parse",
+   "text": "sit",
+   "fallback": "stay",
+   "expect": "stay"
+  },
+  {
+   "name": "parse 'HOME' fallback follow",
+   "op": "mode.parse",
+   "text": "HOME",
+   "fallback": "follow",
+   "expect": "home"
+  },
+  {
+   "name": "char of follow",
+   "op": "mode.char",
+   "mode": "follow",
+   "expect": "f"
+  },
+  {
+   "name": "char of stay",
+   "op": "mode.char",
+   "mode": "stay",
+   "expect": "s"
+  },
+  {
+   "name": "char of wander",
+   "op": "mode.char",
+   "mode": "wander",
+   "expect": "w"
+  },
+  {
+   "name": "char of home",
+   "op": "mode.char",
+   "mode": "home",
+   "expect": "h"
+  },
+  {
+   "name": "hold cycle follow home=False",
+   "op": "mode.nextHold",
+   "mode": "follow",
+   "hasHome": false,
+   "expect": "stay"
+  },
+  {
+   "name": "hold cycle follow home=True",
+   "op": "mode.nextHold",
+   "mode": "follow",
+   "hasHome": true,
+   "expect": "stay"
+  },
+  {
+   "name": "hold cycle stay home=False",
+   "op": "mode.nextHold",
+   "mode": "stay",
+   "hasHome": false,
+   "expect": "follow"
+  },
+  {
+   "name": "hold cycle stay home=True",
+   "op": "mode.nextHold",
+   "mode": "stay",
+   "hasHome": true,
+   "expect": "home"
+  },
+  {
+   "name": "hold cycle home home=True",
+   "op": "mode.nextHold",
+   "mode": "home",
+   "hasHome": true,
+   "expect": "follow"
+  },
+  {
+   "name": "hold cycle home home=False",
+   "op": "mode.nextHold",
+   "mode": "home",
+   "hasHome": false,
+   "expect": "follow"
+  },
+  {
+   "name": "hold cycle wander home=True",
+   "op": "mode.nextHold",
+   "mode": "wander",
+   "hasHome": true,
+   "expect": "follow"
+  },
+  {
+   "name": "hold cycle wander home=False",
+   "op": "mode.nextHold",
+   "mode": "wander",
+   "hasHome": false,
+   "expect": "follow"
+  },
+  {
+   "name": "effective home home=False",
+   "op": "mode.effective",
+   "mode": "home",
+   "hasHome": false,
+   "expect": "stay"
+  },
+  {
+   "name": "effective home home=True",
+   "op": "mode.effective",
+   "mode": "home",
+   "hasHome": true,
+   "expect": "home"
+  },
+  {
+   "name": "effective follow home=False",
+   "op": "mode.effective",
+   "mode": "follow",
+   "hasHome": false,
+   "expect": "follow"
+  },
+  {
+   "name": "effective wander home=False",
+   "op": "mode.effective",
+   "mode": "wander",
+   "hasHome": false,
+   "expect": "wander"
+  },
+  {
+   "name": "effective stay home=True",
+   "op": "mode.effective",
+   "mode": "stay",
+   "hasHome": true,
+   "expect": "stay"
+  },
+  {
+   "name": "set stay records the spot",
+   "op": "mode.set",
+   "pet": {
+    "id": "a",
+    "name": "A",
+    "mode": "follow"
+   },
+   "mode": "stay",
+   "spot": [
+    1,
+    2,
+    3
+   ],
+   "expect": {
+    "ok": true,
+    "pet": {
+     "mode": "stay",
+     "stay": [
+      1,
+      2,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "set home without a home is refused",
+   "op": "mode.set",
+   "pet": {
+    "id": "a",
+    "name": "A",
+    "mode": "follow"
+   },
+   "mode": "home",
+   "spot": [
+    0,
+    0,
+    0
+   ],
+   "expect": {
+    "ok": false,
+    "pet": {
+     "mode": "follow",
+     "stay": null
+    }
+   }
+  },
+  {
+   "name": "set home clears the stay spot",
+   "op": "mode.set",
+   "pet": {
+    "id": "a",
+    "name": "A",
+    "mode": "stay",
+    "home": "barn",
+    "stay": [
+     4,
+     0,
+     4
+    ]
+   },
+   "mode": "home",
+   "spot": [
+    9,
+    9,
+    9
+   ],
+   "expect": {
+    "ok": true,
+    "pet": {
+     "mode": "home",
+     "stay": null,
+     "home": "barn"
+    }
+   }
+  },
+  {
+   "name": "set follow clears the stay spot",
+   "op": "mode.set",
+   "pet": {
+    "id": "a",
+    "name": "A",
+    "mode": "stay",
+    "stay": [
+     4,
+     0,
+     4
+    ]
+   },
+   "mode": "follow",
+   "spot": [
+    0,
+    0,
+    0
+   ],
+   "expect": {
+    "ok": true,
+    "pet": {
+     "mode": "follow",
+     "stay": null
+    }
+   }
+  },
+  {
+   "name": "set wander",
+   "op": "mode.set",
+   "pet": {
+    "id": "a",
+    "name": "A",
+    "mode": "follow"
+   },
+   "mode": "wander",
+   "spot": [
+    0,
+    0,
+    0
+   ],
+   "expect": {
+    "ok": true,
+    "pet": {
+     "mode": "wander",
+     "stay": null
+    }
+   }
+  },
+  {
+   "name": "send is stay at the spot",
+   "op": "mode.send",
+   "pet": {
+    "id": "a",
+    "name": "A",
+    "mode": "follow"
+   },
+   "spot": [
+    12.5,
+    0,
+    -3
+   ],
+   "expect": {
+    "pet": {
+     "mode": "stay",
+     "stay": [
+      12.5,
+      0,
+      -3
+     ]
+    }
+   }
+  }
+ ]
+}

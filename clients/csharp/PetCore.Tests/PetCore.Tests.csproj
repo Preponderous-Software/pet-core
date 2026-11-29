@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Runs every vector in ../../../vectors against the C# client. No test framework, no NuGet:
+       dotnet run -c Release   (exit code 0 = all passed). The library sources are linked in through
+       PetCore.Source.props, the same way a mod consumes them, so this also proves the source-link path. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <ModPetCoreDir>$(MSBuildThisFileDirectory)..</ModPetCoreDir>
+  </PropertyGroup>
+  <Import Project="$(ModPetCoreDir)\PetCore.Source.props" />
+</Project>

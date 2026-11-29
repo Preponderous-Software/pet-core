@@ -1,0 +1,21 @@
+<Project>
+  <!-- Source-link pet-core into a mod, shared-source style: the .cs files are compiled into the mod, every
+       type stays internal, so no mod depends on another being installed.
+
+       In the mod's .csproj:
+         <PropertyGroup>
+           <ModPetCoreDir Condition="'$(ModPetCoreDir)' == ''">$(MSBuildThisFileDirectory)..\..\..\pet-core\clients\csharp</ModPetCoreDir>
+         </PropertyGroup>
+         <Import Project="$(ModPetCoreDir)\PetCore.Source.props" />
+
+       Override on the command line with -p:ModPetCoreDir=/path/to/pet-core/clients/csharp. -->
+  <PropertyGroup>
+    <ModPetCoreDir Condition="'$(ModPetCoreDir)' == ''">$(MSBuildThisFileDirectory)</ModPetCoreDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(ModPetCoreDir)\PetCore\*.cs" Link="PetCore\%(Filename)%(Extension)" />
+  </ItemGroup>
+  <Target Name="CheckPetCoreDir" BeforeTargets="CoreCompile">
+    <Error Condition="!Exists('$(ModPetCoreDir)\PetCore\FollowController.cs')" Text="pet-core sources not found at $(ModPetCoreDir). Pass -p:ModPetCoreDir=/path/to/pet-core/clients/csharp" />
+  </Target>
+</Project>

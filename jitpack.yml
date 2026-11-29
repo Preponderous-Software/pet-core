@@ -1,0 +1,6 @@
+# JitPack builds from the repository root; the Java client lives in clients/java.
+# JDK 17 compiles Java 8 bytecode (maven.compiler.release=8).
+jdk:
+  - openjdk17
+install:
+  - cd clients/java && mvn -B -q install -DskipTests

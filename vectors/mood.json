@@ -1,0 +1,701 @@
+{
+ "suite": "mood",
+ "spec": "SPEC.md section 4",
+ "cases": [
+  {
+   "name": "clamp 150",
+   "op": "mood.clamp",
+   "value": 150,
+   "expect": 100
+  },
+  {
+   "name": "clamp -5",
+   "op": "mood.clamp",
+   "value": -5,
+   "expect": 0
+  },
+  {
+   "name": "clamp NaN",
+   "op": "mood.clamp",
+   "value": "NaN",
+   "expect": 70
+  },
+  {
+   "name": "clamp 42.5",
+   "op": "mood.clamp",
+   "value": 42.5,
+   "expect": 42.5
+  },
+  {
+   "name": "clamp 100",
+   "op": "mood.clamp",
+   "value": 100,
+   "expect": 100
+  },
+  {
+   "name": "clamp 0",
+   "op": "mood.clamp",
+   "value": 0,
+   "expect": 0
+  },
+  {
+   "name": "five pats a day count, the sixth does not",
+   "op": "mood.run",
+   "state": {
+    "treats": 0,
+    "lastDay": -1,
+    "pets": [
+     {
+      "id": "a",
+      "name": "A",
+      "happiness": 70
+     }
+    ]
+   },
+   "steps": [
+    {
+     "do": "pat",
+     "pet": "a",
+     "today": 1,
+     "expect": 3
+    },
+    {
+     "do": "pat",
+     "pet": "a",
+     "today": 1,
+     "expect": 3
+    },
+    {
+     "do": "pat",
+     "pet": "a",
+     "today": 1,
+     "expect": 3
+    },
+    {
+     "do": "pat",
+     "pet": "a",
+     "today": 1,
+     "expect": 3
+    },
+    {
+     "do": "pat",
+     "pet": "a",
+     "today": 1,
+     "expect": 3
+    },
+    {
+     "do": "pat",
+     "pet": "a",
+     "today": 1,
+     "expect": 0
+    },
+    {
+     "do": "check",
+     "expect": {
+      "pets": [
+       {
+        "id": "a",
+        "happiness": 85,
+        "petDay": 1,
+        "petsToday": 6
+       }
+      ]
+     }
+    },
+    {
+     "do": "pat",
+     "pet": "a",
+     "today": 2,
+     "expect": 3
+    },
+    {
+     "do": "check",
+     "expect": {
+      "pets": [
+       {
+        "id": "a",
+        "happiness": 88,
+        "petDay": 2,
+        "petsToday": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "a pat stops at max",
+   "op": "mood.run",
+   "state": {
+    "treats": 0,
+    "lastDay": -1,
+    "pets": [
+     {
+      "id": "a",
+      "name": "A",
+      "happiness": 99
+     }
+    ]
+   },
+   "steps": [
+    {
+     "do": "pat",
+     "pet": "a",
+     "today": 3,
+     "expect": 1
+    },
+    {
+     "do": "pat",
+     "pet": "a",
+     "today": 3,
+     "expect": 0
+    },
+    {
+     "do": "check",
+     "expect": {
+      "pets": [
+       {
+        "id": "a",
+        "happiness": 100,
+        "petsToday": 2
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "meal then snacks then full",
+   "op": "mood.run",
+   "state": {
+    "treats": 5,
+    "lastDay": -1,
+    "pets": [
+     {
+      "id": "a",
+      "name": "A",
+      "happiness": 70
+     }
+    ]
+   },
+   "steps": [
+    {
+     "do": "hungry",
+     "pet": "a",
+     "today": 3,
+     "expect": true
+    },
+    {
+     "do": "feed",
+     "pet": "a",
+     "today": 3,
+     "expect": "fed"
+    },
+    {
+     "do": "check",
+     "expect": {
+      "treats": 4,
+      "pets": [
+       {
+        "id": "a",
+        "happiness": 85,
+        "fedDay": 3
+       }
+      ]
+     }
+    },
+    {
+     "do": "feed",
+     "pet": "a",
+     "today": 3,
+     "expect": "fed"
+    },
+    {
+     "do": "feed",
+     "pet": "a",
+     "today": 3,
+     "expect": "fed"
+    },
+    {
+     "do": "wantsTreat",
+     "pet": "a",
+     "today": 3,
+     "expect": false
+    },
+    {
+     "do": "feed",
+     "pet": "a",
+     "today": 3,
+     "expect": "full"
+    },
+    {
+     "do": "check",
+     "expect": {
+      "treats": 2,
+      "pets": [
+       {
+        "id": "a",
+        "happiness": 93,
+        "treatsToday": 3,
+        "treatsDay": 3,
+        "fedDay": 3
+       }
+      ]
+     }
+    },
+    {
+     "do": "hungry",
+     "pet": "a",
+     "today": 3,
+     "expect": false
+    },
+    {
+     "do": "hungry",
+     "pet": "a",
+     "today": 4,
+     "expect": true
+    },
+    {
+     "do": "wantsTreat",
+     "pet": "a",
+     "today": 4,
+     "expect": true
+    }
+   ]
+  },
+  {
+   "name": "an empty bag feeds nothing",
+   "op": "mood.run",
+   "state": {
+    "treats": 0,
+    "lastDay": -1,
+    "pets": [
+     {
+      "id": "a",
+      "name": "A",
+      "happiness": 50
+     }
+    ]
+   },
+   "steps": [
+    {
+     "do": "feed",
+     "pet": "a",
+     "today": 2,
+     "expect": "no_treats"
+    },
+    {
+     "do": "check",
+     "expect": {
+      "treats": 0,
+      "pets": [
+       {
+        "id": "a",
+        "happiness": 50,
+        "fedDay": -1,
+        "treatsDay": 2,
+        "treatsToday": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "full is checked before the bag",
+   "op": "mood.run",
+   "state": {
+    "treats": 0,
+    "lastDay": -1,
+    "pets": [
+     {
+      "id": "a",
+      "name": "A",
+      "treatsDay": 2,
+      "treatsToday": 3,
+      "fedDay": 2
+     }
+    ]
+   },
+   "steps": [
+    {
+     "do": "feed",
+     "pet": "a",
+     "today": 2,
+     "expect": "full"
+    }
+   ]
+  },
+  {
+   "name": "an unlimited bag never runs out",
+   "op": "mood.run",
+   "state": {
+    "treats": -1,
+    "lastDay": -1,
+    "pets": [
+     {
+      "id": "a",
+      "name": "A",
+      "happiness": 70
+     }
+    ]
+   },
+   "steps": [
+    {
+     "do": "feed",
+     "pet": "a",
+     "today": 1,
+     "expect": "fed"
+    },
+    {
+     "do": "check",
+     "expect": {
+      "treats": -1,
+      "pets": [
+       {
+        "id": "a",
+        "happiness": 85
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "one treat a day when the rules say so",
+   "op": "mood.run",
+   "state": {
+    "treats": 9,
+    "lastDay": -1,
+    "pets": [
+     {
+      "id": "a",
+      "name": "A",
+      "happiness": 70
+     }
+    ]
+   },
+   "steps": [
+    {
+     "do": "feed",
+     "pet": "a",
+     "today": 1,
+     "expect": "fed"
+    },
+    {
+     "do": "feed",
+     "pet": "a",
+     "today": 1,
+     "expect": "full"
+    },
+    {
+     "do": "check",
+     "expect": {
+      "treats": 8
+     }
+    }
+   ],
+   "rules": {
+    "maxTreatsPerDay": 1
+   }
+  },
+  {
+   "name": "first advance only records the day",
+   "op": "mood.run",
+   "state": {
+    "treats": 0,
+    "lastDay": -1,
+    "pets": [
+     {
+      "id": "a",
+      "name": "A",
+      "happiness": 70
+     }
+    ]
+   },
+   "steps": [
+    {
+     "do": "advance",
+     "today": 5,
+     "expect": 0
+    },
+    {
+     "do": "check",
+     "expect": {
+      "lastDay": 5,
+      "pets": [
+       {
+        "id": "a",
+        "happiness": 70
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "two days pass: unfed days cost happiness",
+   "op": "mood.run",
+   "state": {
+    "treats": 0,
+    "lastDay": 5,
+    "pets": [
+     {
+      "id": "a",
+      "name": "A",
+      "happiness": 70,
+      "fedDay": 5
+     },
+     {
+      "id": "b",
+      "name": "B",
+      "happiness": 70
+     }
+    ]
+   },
+   "steps": [
+    {
+     "do": "advance",
+     "today": 7,
+     "expect": 2
+    },
+    {
+     "do": "check",
+     "expect": {
+      "lastDay": 7,
+      "pets": [
+       {
+        "id": "a",
+        "happiness": 58
+       },
+       {
+        "id": "b",
+        "happiness": 46
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "catch-up is capped at seven days",
+   "op": "mood.run",
+   "state": {
+    "treats": 0,
+    "lastDay": 0,
+    "pets": [
+     {
+      "id": "a",
+      "name": "A",
+      "happiness": 100
+     }
+    ]
+   },
+   "steps": [
+    {
+     "do": "advance",
+     "today": 30,
+     "expect": 7
+    },
+    {
+     "do": "check",
+     "expect": {
+      "lastDay": 30,
+      "pets": [
+       {
+        "id": "a",
+        "happiness": 16
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "a clock that went backwards only records the day",
+   "op": "mood.run",
+   "state": {
+    "treats": 0,
+    "lastDay": 10,
+    "pets": [
+     {
+      "id": "a",
+      "name": "A",
+      "happiness": 70
+     }
+    ]
+   },
+   "steps": [
+    {
+     "do": "advance",
+     "today": 4,
+     "expect": 0
+    },
+    {
+     "do": "check",
+     "expect": {
+      "lastDay": 4,
+      "pets": [
+       {
+        "id": "a",
+        "happiness": 70
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "days before adoption do not count",
+   "op": "mood.run",
+   "state": {
+    "treats": 0,
+    "lastDay": 5,
+    "pets": [
+     {
+      "id": "a",
+      "name": "A",
+      "happiness": 70,
+      "adoptedDay": 7
+     }
+    ]
+   },
+   "steps": [
+    {
+     "do": "advance",
+     "today": 8,
+     "expect": 3
+    },
+    {
+     "do": "check",
+     "expect": {
+      "pets": [
+       {
+        "id": "a",
+        "happiness": 58
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "a negative day is ignored",
+   "op": "mood.run",
+   "state": {
+    "treats": 0,
+    "lastDay": 3,
+    "pets": [
+     {
+      "id": "a",
+      "name": "A",
+      "happiness": 70
+     }
+    ]
+   },
+   "steps": [
+    {
+     "do": "advance",
+     "today": -1,
+     "expect": 0
+    },
+    {
+     "do": "check",
+     "expect": {
+      "lastDay": 3
+     }
+    }
+   ]
+  },
+  {
+   "name": "happiness stops at zero",
+   "op": "mood.run",
+   "state": {
+    "treats": 0,
+    "lastDay": 0,
+    "pets": [
+     {
+      "id": "a",
+      "name": "A",
+      "happiness": 5
+     }
+    ]
+   },
+   "steps": [
+    {
+     "do": "advance",
+     "today": 1,
+     "expect": 1
+    },
+    {
+     "do": "check",
+     "expect": {
+      "pets": [
+       {
+        "id": "a",
+        "happiness": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "same day twice applies nothing",
+   "op": "mood.run",
+   "state": {
+    "treats": 0,
+    "lastDay": 4,
+    "pets": [
+     {
+      "id": "a",
+      "name": "A",
+      "happiness": 70
+     }
+    ]
+   },
+   "steps": [
+    {
+     "do": "advance",
+     "today": 4,
+     "expect": 0
+    },
+    {
+     "do": "check",
+     "expect": {
+      "pets": [
+       {
+        "id": "a",
+        "happiness": 70
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "sad at 29.9",
+   "op": "mood.sad",
+   "value": 29.9,
+   "expect": true
+  },
+  {
+   "name": "sad at 30",
+   "op": "mood.sad",
+   "value": 30,
+   "expect": false
+  },
+  {
+   "name": "sad at 0",
+   "op": "mood.sad",
+   "value": 0,
+   "expect": true
+  },
+  {
+   "name": "sad at 85",
+   "op": "mood.sad",
+   "value": 85,
+   "expect": false
+  }
+ ]
+}
