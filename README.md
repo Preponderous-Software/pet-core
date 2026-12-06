@@ -85,7 +85,7 @@ or copy `clients/java/src/main/java/preponderous/petcore/` into the plugin.
 <dependency>
   <groupId>com.github.Preponderous-Software</groupId>
   <artifactId>pet-core</artifactId>
-  <version>0.1.0</version>
+  <version>0.2.0</version>
 </dependency>
 ```
 

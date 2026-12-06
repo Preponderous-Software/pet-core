@@ -518,3 +518,5 @@ pet-core deliberately leaves these to each game:
   plugin (taming by chance, lock and access list, rename limits, modes Follow / Stay / Wander)
   and a Unity mod (mood and treats, befriending, the follow controller, hold and send
   commands, roster line, home mode).
+- 0.2 (2026-12-05): no rule changes. A Lua 5.4 client (clients/lua) joins Java, C# and Python and
+  passes every vector.

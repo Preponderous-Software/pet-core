@@ -12,4 +12,4 @@ from .commands import HoldPress, PressRules, SendRules, looked_at, pick_send, sp
 from .wire import (DEFAULT_HEADER, LoadOptions, SaveFormatError, decode_roster, encode_roster, f1, read_save,
                    round_half_even, write_save)
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
