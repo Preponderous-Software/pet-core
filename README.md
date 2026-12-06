@@ -1,7 +1,7 @@
 # pet-core
 
 Shared pet behaviour for games: one language-neutral spec, conformance test vectors, and
-client libraries in Java, C# and Python that all pass them.
+client libraries in Java, C#, Python and Lua that all pass them.
 
 pet-core holds the game-free half of a pets system: the pet record, modes (follow, stay,
 wander, home), mood and hunger, taming and befriending, a follow controller (keep-up distances,
@@ -16,9 +16,11 @@ flowchart LR
     VEC --> JAVA["Java client (Java 8, no deps)"]
     VEC --> CS["C# client (netstandard2.0 and 2.1)"]
     VEC --> PY["Python client (3.8+)"]
+    VEC --> LUA["Lua client (5.4, no deps)"]
     JAVA --> MC["Minecraft plugins (Wild Pets)"]
     CS --> UNITY["Unity mods"]
     PY --> STRATA["Strata engine games"]
+    LUA --> UE["UE4SS Lua mods"]
 ```
 
 Each frame, a game asks the follow controller what a pet should do:
@@ -49,6 +51,7 @@ flowchart TD
 | `clients/csharp/PetCore/` | C# sources and a DLL project; `PetCore.Source.props` for source linking. |
 | `clients/csharp/PetCore.Tests/` | C# vector runner (no NuGet needed). |
 | `clients/python/pet_core/` | Python package; `tests/test_vectors.py` runs the vectors. |
+| `clients/lua/petcore/` | Lua 5.4 modules; `tests/run_vectors.lua` runs the vectors. |
 | `docs/parity/` | How Wild Pets maps onto pet-core, and how to move it. |
 
 ## Running the tests
@@ -62,6 +65,9 @@ cd clients/csharp/PetCore.Tests && dotnet run -c Release
 
 # Python
 python3 clients/python/tests/test_vectors.py      # or: python3 -m pytest clients/python/tests
+
+# Lua (5.4)
+lua clients/lua/tests/run_vectors.lua
 ```
 
 Each prints or reports 333 passing cases.
@@ -105,6 +111,18 @@ import pet_core as pc
 brain = pc.FollowController(seed=1)
 d = brain.tick(pc.FollowInput(owner=pc.Vec3(5, 0, 0), owner_speed=1.5, follow_distance=2), dt=0.1)
 print(d.act, d.pose, d.target, d.speed)   # move walk Vec3(x=3.0, y=0.0, z=0.0) 1.8
+```
+
+**Lua** (5.4, pure Lua, no dependencies): copy `clients/lua/petcore/` into the folder the host
+loads modules from (for a UE4SS Lua mod, its `Scripts` folder) and `require("petcore.init")`.
+See [`clients/lua/README.md`](clients/lua/README.md).
+
+```lua
+local pc = require("petcore.init")
+
+local brain = pc.FollowController.new(1)
+local d = brain:tick(pc.FollowInput.new{ owner = pc.Vec3.new(5, 0, 0), owner_speed = 1.5, follow_distance = 2 }, 0.1)
+print(d.act, d.pose, d.target, d.speed)   -- move walk Vec3(3.0, 0.0, 0.0) 1.8
 ```
 
 ## Adding a client

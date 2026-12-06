@@ -1,0 +1,22 @@
+name: Lua client
+
+on:
+  push:
+    branches: [main]
+    paths: ["clients/lua/**", "vectors/**", ".github/workflows/lua.yml"]
+  pull_request:
+    paths: ["clients/lua/**", "vectors/**", ".github/workflows/lua.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  vectors:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lua 5.4
+        run: sudo apt-get update && sudo apt-get install -y lua5.4
+      - name: Run the conformance vectors
+        run: lua5.4 clients/lua/tests/run_vectors.lua
