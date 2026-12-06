@@ -8,7 +8,7 @@
     <LangVersion>8.0</LangVersion>
     <Nullable>disable</Nullable>
     <DefineConstants>$(DefineConstants);PETCORE_PUBLIC</DefineConstants>
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
   </PropertyGroup>

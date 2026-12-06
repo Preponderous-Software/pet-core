@@ -6,7 +6,7 @@
 --
 -- Some hosts do not search ?/init.lua; require("petcore.init") works everywhere.
 
-local M = { VERSION = "0.1.0" }
+local M = { VERSION = "0.2.0" }
 
 for _, name in ipairs({ "model", "rules", "follow", "commands", "wire" }) do
   for k, v in pairs(require("petcore." .. name)) do
