@@ -1,7 +1,7 @@
 # pet-core specification, version 0.1
 
 This document is the source of truth for pet-core. It is language-neutral: every client (Java,
-C#, Python, and later C) implements exactly these rules, and the conformance vectors in
+C#, Python, Lua, and later C) implements exactly these rules, and the conformance vectors in
 `vectors/` (section 13) are the executable form of this text. If a client and this document
 disagree, the client is wrong. If this document and a vector disagree, fix whichever one is
 wrong and record the change in section 15.
